@@ -1,1 +1,44 @@
 Welcome to the stubbles-core wiki!
+
+# Documentation
+
+## Core features
+* [[Basic-Methods]] Basic methods provided by Stubbles base classes
+* [[Extendend-Reflection]] Extended reflection
+* [[Annotations]] Annotations
+* [[Enums]] Enums
+* [[Properties]] Properties and property files
+* [[Runtime-Mode]] Runtime modes
+* [[Resource-Loader]] Resourceloader
+* [[Exceptions]] Exception library
+
+## Inversion of Control container
+* [[Introduction]] Introduction to Stubbles IoC
+* [[Optional-Injection]] Optional injection
+* [[Implicit-Bindings]] Implicit bindings
+* [[Default-Implementations]] Default implementations
+* [[Singleton-Scope]] The singleton scope
+* [[Session-Scope]] The session scope
+* [[Named-Instances]] Named instances
+* [[Constant-Values]] Constant values
+* [[Instances]] Instances
+* [[Custom-Providers]] Custom injection providers
+
+## Streams
+ * [[Stream-Interfaces]] Interfaces and methods
+ * [[File-Stream]] File related streams
+ * [[Memory-Stream]] Memory streams
+ * [[Stream-Factories]] Stream factories
+ * [[Filter-Streams]] Filtering streams
+
+## Networking
+ * [[URL]] Working with URLs
+ * [[HTTP]] Working with HTTP URLs
+ * [[Sockets]] Socket operations
+ * [[Network-Utility]] Other utility classes
+
+## Cache
+ * [[Using-Cache]] Using the cache
+ * [[Configure-Cache]] Configure the cache
+ * [[Cache-Strategy]] Cache strategies
+ * [[Cache-Storage]] Cache storages
