@@ -8,7 +8,7 @@ Welcome to the stubbles-core wiki!
 * [[Annotations]] Annotations
 * [[Enums]] Enums
 * [[Properties]] Properties and property files
-* [[Runtime-Mode]] Runtime modes
+* [[Runtime-Modes]] Runtime modes
 * [[Resource-Loader]] Resourceloader
 * [[Exceptions]] Exception library
 
