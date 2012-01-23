@@ -1,0 +1,102 @@
+# Annotations
+
+This page describes how annotations can be used in Stubbles. For details about the concept behind annotations see [annotations](http://en.wikipedia.org/wiki/Annotations) which contains a general introduction into the topic. For more details how to use this in a programming language see [Java annotations](http://en.wikipedia.org/wiki/Java_annotation).
+
+## How to define an annotation
+
+Annotations can be defined on every element that can get a docblock comment: functions, methods, classes and properties. Additionally it is possible to define annotations for parameters in the docblock comment of the function or method where the parameter is part of.
+
+    /**
+     * Class to demonstrate how to define annotations
+     *
+     * @MyAnnotation
+     */
+    class Foo
+    {
+        /**
+         * an example property
+         *
+         * @var  string
+         * @AnnotationWithValues(bar='dummy', baz=42)
+         */
+        protected $bar;
+    
+        /**
+         * another example property
+         *
+         * @var  string
+         * @AnnotationWithOneValue("anotherDummy")
+         */
+        protected $baz;
+    
+        /**
+         * an example method
+         *
+         * @param  int  $param  a parameter
+         * @CastedAnnotation[MyAnnotation]
+         * @ParamAnnotation{param}(key='value')
+         */
+        public function aMethod($param)
+        {
+            // some code here
+        }
+    }
+
+
+In the above example you can see five different ways of defining an annotation. However, you can combine these ways as you like. You may have a casted annotation with no, one or more values. But lets go through all defined annotations.
+
+ * **_@MyAnnotation_**
+This is an annotation without any value.
+ * **_@AnnotationWithValues(bar='dummy', baz=42)_**
+This annotation has two values with the parameters bar and baz. One is a string, the other is an integer.
+ * **_@AnnotationWithOneValue("anotherDummy")_**
+This annotation has only a single string value.
+ * **_@CastedAnnotation[MyAnnotation]_**
+A casted annotation can be used distinguish between a marker and a hint which concrete actions the annotation consuming class should do. The first name is the marker, and the name part in square brackets denotes the action to follow.
+ * **_@ParamAnnotation{param}(key='value')_**
+This annotation is a parameter annotation defined for the parameter `$param` of the method `aMethod()`. The name in the curly braces denotes the name of the parameter this annotation is for. Please be aware that this annotation is not available when retrieving it via `ReflectionMethod::getAnnotation('ParamAnnotation')`, this will result in a `ReflectionException`.
+
+## Parameter types
+
+The parameters can be one of the following types:
+
+ * **_string_**: must be enclosed in single or double quotes, possible ways are `foo="bar" and bar='Foo'`
+
+ * **_null_**: `foo=null` sets the value of foo to `null`, it can be written as `NULL` as well.
+
+ * **_integer_** and **_float_**: are written like in PHP: `foo=42, bar=1.34`
+
+ * **_boolean_**: If you assign `true` or `false` to a paramter without enclosing it in quotes, it will be converted to a boolean value: `foo=true,bar=false`
+
+ * **_net\stubbles\lang\reflect\ReflectionClass_**: It is also possible to specify a class name as a parameter value: `clazz=example\more\MyExample.class`
+
+ * **_Constants_**: simply use `foo=BAR_CONST`. If `BAR_CONST` has been defined earlier as a constant than the result value of foo will be the value of the constant. If no constant is found the result value of foo will be BAR_CONST.
+
+## Get annotations
+
+To get information about annotated elements use the Stubbles reflection classes:
+
+    $refClass = new net\stubbles\lang\reflect\ReflectionClass('Foo');
+    if ($refClass->hasAnnotation('MyAnnotation') == true) {
+        var_dump($refClass->getAnnotation('MyAnnotation'));
+    }
+
+    $refProperty = $refClass->getProperty('bar');
+    if ($refProperty ->hasAnnotation('AnnotationWithValues') == true) {
+        var_dump($refProperty ->getAnnotation('AnnotationWithValues'));
+    }
+
+    $refProperty = $refClass->getProperty('baz');
+    if ($refProperty ->hasAnnotation('AnnotationWithValues') == true) {
+        var_dump($refProperty ->getAnnotation('AnnotationWithValues'));
+    }
+
+    $refMethod = $refClass->getMethod('aMethod');
+    if ($refMethod ->hasAnnotation('CastedAnnotation') == true) {
+        var_dump($refMethod ->getAnnotation('CastedAnnotation'));
+    }
+
+    $refParameters = $refMethod->getParameters();
+    if (refParameters[0]->hasAnnotation('ParamAnnotation') == true) {
+        var_dump($refParameters[0]->getAnnotation('ParamAnnotation'));
+    }
