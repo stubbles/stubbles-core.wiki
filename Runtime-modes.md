@@ -23,7 +23,7 @@ The mode instances contain information about which exception handler and which e
 
 While stage and dev mode currently are not different this may change in future in case new mode depending switches become necessary. To change the exception and/or error handler to be used, set the new ones via `setExceptionHandler()`/`setErrorHandler()` on the appropriate mode instance. Both methods take two parameters: the first is the name of the class or an instance of the class that should be used as exception or error handler, the second is the name of the method that should handle the uncatched exception or error.
 
-### Inclusion via Ioc
+### Inclusion via IoC
 
 In your applications you should typehint against `net\stubbles\lang\Mode` and not refer to any of the concrete mode instances. This will ensure that you refer to the mode selected by your application. To provide the runtime mode via Ioc you may want to use the `net\stubbles\ioc\module\ModeBindingModule`. You can give it the requested runtime mode as constructor argument - if it is not supplied the binding module will fall back to `DefaultMode::prod()`. For applications it is advised to create a new binding module which extends from the mode binding module and provides logic for the selection of the appropriate runtime mode.
 
