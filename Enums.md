@@ -37,7 +37,7 @@ To create your own Enum you have to extend `net\stubbles\lang\Enum`:
         {
             self::$STRING     = new self('STRING', function($value) { return (string) $value; });
             self::$INT        = new self('INT', function($value) { return number_format($value, 0, ',', '.'); } );
-            self::$PERCENTAGE = new self('PERCENTAGE', cfunction($value) { return number_format($value, 4, ',', '.') . ' %'; } );
+            self::$PERCENTAGE = new self('PERCENTAGE', function($value) { return number_format($value, 4, ',', '.') . ' %'; } );
         }
     
         /**
