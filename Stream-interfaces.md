@@ -28,3 +28,15 @@ Some streams are seekable which means you can go from one position in the stream
 
  * `seek($offset, $whence = Seekable::SET)` - sets internal stream pointer to given position
  * `tell()` - returns the current position of the internal stream pointer
+
+## Decorating streams
+
+### Encoding-related streams 
+
+Sometimes it is necessary to decode input stream data into the internal encoding of the application. While Stubbles' internal encoding is UTF-8, all data read from input streams should be UTF-8 itself or at least converted to UTF-8 before returned from the input stream. To ease this, the `net\stubbles\streams\DecodingInputStream` class decorates another input stream given as first parameter on construction, and tries to decode the data read from the decorated input stream from the stream encoding to UTF-8 using `iconv()`. However you need to specify the charset of the decorated input stream as second parameter to the constructor:
+
+    $decodingInputStream = new DecodingInputStream($encodedInputStream, 'iso-8859-1');
+
+Of course there must be a possibility to write back into the correct encoding. For this, the `net\stubbles\streams\EncodingOutputStream` class can be used. It tries to convert from internal UTF-8 into the encoding of the decorated output stream using `iconv()`.
+
+    $encodingOutputStream = new EncodingOutputStream($encodedOutputStream, 'iso-8859-1');
