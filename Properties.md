@@ -76,5 +76,5 @@ This works also with letters and reverse order:
 
     letters = a..e
     letter_reverse = e..a
-    numbers_reverese = 5..1
+    numbers_reverse = 5..1
 
