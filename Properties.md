@@ -1,0 +1,80 @@
+# Properties and property files
+
+The `net\stubbles\lang\Properties` class provides a convenient way to read property files and make their values accessible. Properties can both be read from a string you might have in memory or from a file:
+
+    $properties = Properties::fromString($propertyString);
+    $properties = Properties::fromFile('path/to/properties.ini');
+
+Properties consist of sections, which each has a list of key-value pairs. Suppose the following properties file:
+
+    [config]
+    cool.stuff = "Roland TB 303"
+    interesting = "Pink fluffy unicorns dancing on rainbows"
+
+    [other]
+    the.answer = 42
+    github = true
+
+Here, the properties consists of the sections _config_ and _other_, where both have different key-value pairs, _cool.stuff_ and _interesting_ belong to _config_ and the other two to _other_.
+
+You can get the raw value of a property:
+
+    $answer = $properties->getValue('other', 'the.answer'); // $answer now has the value "42" of type string
+
+However, that might not be what you wanted to achieve. Rather, you would like to have a correct type. That's where the parse*() methods come into play:
+
+    $answer = $properties->parseInt('other', 'the.answer'); // $answer now has the value 42 of type int
+
+## Parsing methods
+
+### parseInt($section, $key, $default = 0)
+
+Tries to read the value and convert it to int. If the section or key is not set, return value is `$default`.
+
+### parseFloat($section, $key, $default = 0.0)
+
+Tries to read the value and convert it to float. If the section or key is not set, return value is `$default`.
+
+### parseBool($section, $key, $default = false)
+
+Tries to read the value and convert it to boolean. If the section or key is not set, return value is `$default`.
+
+The following value contents will be converted to _true_:
+
+ * 1
+ * yes
+ * true
+ * on
+
+All other values will evaluate to _false_.
+
+### parseArray($section, $key, array $default = null)
+
+Tries to read the value and convert it to an array. If the section or key is not set, return value is `$default`.
+
+If the value is empty the return value will be an empty array. If the value is not empty it will be splitted at _|_. So if the value would be _key = foo|bar|baz_ it gets converted to
+
+    array('foo', 'bar', 'baz')
+
+### parseHash($section, $key, array $default = null)
+
+Tries to read the value and convert it to a hashmap. If the section or key is not set, return value is `$default`.
+
+If the value is empty the return value will be an empty hash. If the value is not empty it will be splitted at _|_. The resulting array will be splitted at the first _:_, the first part becoming the key and the remaining part becoming the value in the hash. If no _:_ is present, the whole value will be appended to the hash using a numeric value. So _key = foo:bar|baz_ results in
+
+    array('foo' => 'bar', 'baz')
+
+### parseRange($section, $key, array $default = array())
+
+Tries to read the value and convert it to a range. If the section or key is not set, return value is `$default`.
+
+Ranges in properties should be written as _key = 1..5_ the resulting value is
+
+    array(1, 2, 3, 4, 5)
+
+This works also with letters and reverse order:
+
+    letters = a..e
+    letter_reverse = e..a
+    numbers_reverese = 5..1
+
