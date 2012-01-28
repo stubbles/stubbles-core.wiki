@@ -23,7 +23,7 @@ Welcome to the stubbles-core wiki!
 * [[Constant-Values]] Constant values
 * [[Instances]] Instances
 * [[Custom-Providers]] Custom injection providers
-* [[Binding-Modules]] Binding modules
+* [[Apps-Binding-Modules]] Apps and binding modules
 
 ## Streams
  * [[Stream-Interfaces]] Interfaces and methods
