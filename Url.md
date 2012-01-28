@@ -10,6 +10,8 @@ New instances can be created via `Url::fromString('ftp://user:secret@example.net
 
 In order for a url string to be a valid URL it must adhere to the specification laid out in [RFC 1738](https://www.ietf.org/rfc/rfc1738.txt).
 
+Please note that hostnames will be normalized, which means if the given hostname is e.g. _eXAMple.net_, it will be normalized to _example.net_ and always returned in normalized form.
+
 For the methods, the following rules apply:
 
  * `hasDnsRecord()` returns `false` if the URL does not contain a host.
