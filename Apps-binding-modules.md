@@ -19,7 +19,7 @@ The `example\MyApplication` class has to look like this:
          */
         public static function __bindings($projectPath)
         {
-            return array(new net\stubbles\ioc\module\ModeBindingModule(),
+            return array(self::createModeBindingModule(),
                          new example\StuffRequiredForApplicationBindingModule(),
                          'example\\other\\MoreStuffBindingModule'
             );
@@ -100,4 +100,4 @@ Stubbles IoC already provides a `net\stubbles\ioc\module\ModeBindingModule` whic
 
 If you need different runtime modes it is advised to extend the mode binding module and overwrite its `protected function getFallbackMode()` method which should provide the mode depending on your requirements and enviroments.
 
-`net\stubbles\ioc\App` already provides a static method `createModeBindingModule()' which can be used to create the mode binding module.
+`net\stubbles\ioc\App` already provides a static method `createModeBindingModule()` which can be used to create the mode binding module.
