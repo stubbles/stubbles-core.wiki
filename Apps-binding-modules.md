@@ -1,17 +1,20 @@
 # Apps
 
-Stubbles IoC provides a way to construct the whole object graph for the application in a simple manner. The `net\stubbles\ioc\App` class provides several ways to support this. You can use it to get an instance of your application which you then only need to run:
+Stubbles IoC provides a way to construct the whole object graph for the application in a simple manner. The `net\stubbles\ioc\App` class provides support for this. You can use it by creating an own application class which extends `net\stubbles\ioc\App` which drastically reduces bootstrap code required to run an application. The bootstrap code then looks like this: 
 
-    App::createInstance('example\MyApplication')
-       ->run();
+    example\MyApplication::create($pathToProject)
+                         ->run();
 
-This drastically reduces bootstrap code required to run an application. The `example\MyApplication` class has to look like this:
+The `example\MyApplication` class has to look like this:
 
-    class MyApplication
+    namespace example;
+    use net\stubbles\ioc\App;
+    class MyApplication extends App
     {
         /**
          * returns a list of binding modules used to wire the object graph
          *
+         * @param   string  $projectPath
          * @return  array
          */
         public static function __bindings($projectPath)
@@ -38,7 +41,7 @@ This drastically reduces bootstrap code required to run an application. The `exa
         }
     }
 
-Important point is the `__bindings()` method only: it has to return a list of binding modules which define all bindings required to run this application. Constructor and run method are only example-wise to show that an instance of this class is created, dependencies are injected and that any further application logic is then triggered via the `run()` method. Your own application class may look different, important is only that it needs to have the `__bindings()` method in order to use `App::createInstance()`.
+Important point is the `__bindings()` method only: it has to return a list of binding modules which define all bindings required to run this application. Constructor and run method are only example-wise to show that an instance of this class is created, dependencies are injected and that any further application logic is then triggered via the `run()` method. Your own application class may look different, important is only that it needs to have the `__bindings()` method in order to use `YourAppClass::create()`. The `create()` method is provided by `net\stubbles\ioc\App` which uses [late static binding](http://php.net/get_called_class) to detect the correct application class to instantiate.
 
 The list returned from `__bindings()` can contain both full qualified class names of binding module implementations as well as binding module instances.
 
@@ -67,7 +70,9 @@ Binding modules are meant to group bindings which logically belong together. Thi
 
 Please note that binding modules itself are **not** subject to dependency injection. It should not be required in this place. If you need configurable bindings, the binding module implementation may provide methods to set the configuration, and should be called in your `__bindings()` method:
 
-     class MyApplication
+    namespace example;
+    use net\stubbles\ioc\App;
+    class MyApplication extends App
     {
         /**
          * returns a list of binding modules used to wire the object graph
@@ -76,7 +81,7 @@ Please note that binding modules itself are **not** subject to dependency inject
          */
         public static function __bindings($projectPath)
         {
-            return array(new net\stubbles\ioc\module\ModeBindingModule(),
+            return array(self::createModeBindingModule(),
                          example\ExampleBindingModule::newInstance()
                                                      ->withCoolStuff()
                                                      ->addAwesomeness(),
@@ -94,3 +99,5 @@ If done as in the example the configuration methods need to return the binding m
 Stubbles IoC already provides a `net\stubbles\ioc\module\ModeBindingModule` which binds an instance of `net\stubbles\lang\Mode` (see [[Runtime-modes]] Runtime modes). It also ensures that error and exception handlers for this mode are registered. The required mode can be given to the constructor, if none is given it falls back to production mode from `net\stubbles\lang\DefaultMode::prod()`.
 
 If you need different runtime modes it is advised to extend the mode binding module and overwrite its `protected function getFallbackMode()` method which should provide the mode depending on your requirements and enviroments.
+
+`net\stubbles\ioc\App` already provides a static method `createModeBindingModule()' which can be used to create the mode binding module.
