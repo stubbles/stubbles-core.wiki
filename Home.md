@@ -2,6 +2,12 @@ Welcome to the stubbles-core wiki!
 
 # Documentation
 
+## Introduction
+* [[Requirements]] Requirements for Stubbles
+* [[Installation]] Installation guide
+* [[Upgrades]] Upgrade guide
+* [[Directory-Layout]] Directory layout of Stubbles-based applications
+
 ## Core features
 * [[Basic-Methods]] Basic methods provided by Stubbles base classes
 * [[Extendend-Reflection]] Extended reflection
