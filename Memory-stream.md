@@ -9,7 +9,7 @@ The memory input stream is a seekable stream.
 The `net\stubbles\streams\memory` package contains a stream wrapper class which "invents" the memory protocol. If loaded, one can use the normal file functions from PHP, but without files. With the memory stream wrapper you can fool classes relying on the file functions by writing the contents to _memory://mydata_, now you just to get the class to read the data from this URL. Example:
 
     file_put_contents('memory://mydata', $xmlData);
-    $xmlUnserializer = new stubXMLUnserializer();
+    $xmlUnserializer = new XmlUnserializer();
     $data = $xmlUnserializer->unserializeFile('memory://mydata');
 
 To be able to read and write from/to such URLs just make sure the `net\stubbles\streams\memory\MemoryStreamWrapper` is loaded. You do not need to call any methods on this class yourself.
