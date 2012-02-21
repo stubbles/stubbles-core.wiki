@@ -24,6 +24,7 @@ Welcome to the stubbles-core wiki!
 * [[Instances]] Instances
 * [[Custom-Providers]] Custom injection providers
 * [[Apps-Binding-Modules]] Apps and binding modules
+* [[Apps-Properties]] Apps and properties
 
 ## Streams
  * [[Stream-Interfaces]] Interfaces and methods
