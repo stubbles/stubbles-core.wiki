@@ -10,4 +10,4 @@ Stubbles Core provides a list of exceptions that may also be useful for applicat
  * IllegalStateException
  * MethodInvocationException
  * MethodNotSupportedException
- * RuntimeException
+ * RuntimeException  - extends PHP's own `RuntimeException` with enhanced comfort from Stubbles
