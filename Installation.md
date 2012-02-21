@@ -17,4 +17,4 @@ Run Composer to get Stubbles Core:
 
     php composer.phar install
 
-After that you should find a file `bootstrap.php` and a directory `cache` in your application root. You should set your SCM to ignore both.
+After that you should find a file `bootstrap.php` and a directory `cache` in your application root. You should set your SCM to ignore both. You should include this file before loading any Stubbles classes.
