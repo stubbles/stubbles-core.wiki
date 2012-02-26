@@ -8,7 +8,7 @@ New instances can be created via `HttpUri::fromString('http://example.net/');`. 
  * If the supplied uri string is not a valid HTTP URI a `net\stubbles\peer\MalformedUriException` will be thrown.
  * For all other cases, an instance of `net\stubbles\peer\http\HttpUri` is returned.
 
-In order for a uri string to be a valid URL it must adhere to the specification laid out in [RFC 3986](https://www.ietf.org/rfc/rfc3986.txt). Additionally, the scheme must be either _http_ or _https_. Any uri strings with other schemes are rejected and lead to a thrown `net\stubbles\peer\MalformedUriException`.
+In order for a uri string to be a valid URI it must adhere to the specification laid out in [RFC 3986](https://www.ietf.org/rfc/rfc3986.txt). Additionally, the scheme must be either _http_ or _https_. Any uri strings with other schemes are rejected and lead to a thrown `net\stubbles\peer\MalformedUriException`.
 
 ## Rules for specific methods
 
@@ -17,7 +17,7 @@ In order for a uri string to be a valid URL it must adhere to the specification 
 
 ## Changing portions of the HTTP URI
 
-Instances of `HttpUri` can only be changed regarding their URI parameters. It is not possible to change the host, user, password, port, or fragment of the URL. Additionally it is possible to change the scheme, but this will return a new instance:
+Instances of `HttpUri` can only be changed regarding their URI parameters. It is not possible to change the host, user, password, port, or fragment of the URI. Additionally it is possible to change the scheme, but this will return a new instance:
 
  * `toHttp()`: If the scheme is _http_ the same instance will be returned. If the scheme is _https_ a new instance with the same URI but scheme _http_ will be returned.
  * `toHttps()`: If the scheme is _https_ the same instance will be returned. If the scheme is _http_ a new instance with the same URI but scheme _https_ will be returned.
