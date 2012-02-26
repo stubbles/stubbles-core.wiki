@@ -1,6 +1,6 @@
 # Working with URIs
 
-Sometimes it's useful to have a URL wrapped into a class which provides methods to work with this URL. Stubbles Core provides `net\stubbles\peer\Uri` for such cases.
+Sometimes it's useful to have a URI wrapped into a class which provides methods to work with this URI. Stubbles Core provides `net\stubbles\peer\Uri` for such cases.
 
 New instances can be created via `Uri::fromString('ftp://user:secret@example.net/');`. The following rules apply:
 
