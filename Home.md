@@ -42,6 +42,7 @@ Welcome to the stubbles-core wiki!
 
 ## Networking
  * [[URL]] Working with URLs
+ * [[URI]] Working with URIs
  * [[HTTP]] Working with HTTP URLs
  * [[Sockets]] Socket operations
  * [[Network-Utility]] Other utility classes
