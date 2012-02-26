@@ -5,7 +5,7 @@ While the basic implementation for [[Uri]]s already provides useful help when wo
 New instances can be created via `HttpUri::fromString('http://example.net/');`. The following rules apply:
 
  * If the supplied uri string is empty no instance will be returned, but `null` instead.
- * If the supplied uri string is not a valid HTTP URL a `net\stubbles\peer\MalformedUriException` will be thrown.
+ * If the supplied uri string is not a valid HTTP URI a `net\stubbles\peer\MalformedUriException` will be thrown.
  * For all other cases, an instance of `net\stubbles\peer\http\HttpUri` is returned.
 
 In order for a uri string to be a valid URL it must adhere to the specification laid out in [RFC 3986](https://www.ietf.org/rfc/rfc3986.txt). Additionally, the scheme must be either _http_ or _https_. Any uri strings with other schemes are rejected and lead to a thrown `net\stubbles\peer\MalformedUriException`.
