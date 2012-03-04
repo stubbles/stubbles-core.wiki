@@ -21,4 +21,4 @@ Probably you do not want to inject an object every time, because the class will 
         }
     }
 
-If the injection would not be marked as optional and no binding would be defined for `CoDriver` retrieving the instance of `BMWWithCoDriver` would result in a `net\stubbles\ioc\BindingException`. But by marking the injection as optional there will be no exception thrown and the instance of `BMWWithCoDriver` will be created without setting the codriver property.
+If the injection would not be marked as optional and no binding would be defined for `CoDriver` retrieving the instance of `BMWWithCoDriver` would result in a `net\stubbles\ioc\binding\BindingException`. But by marking the injection as optional there will be no exception thrown and the instance of `BMWWithCoDriver` will be created without setting the codriver property.
