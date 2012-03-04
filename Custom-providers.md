@@ -97,9 +97,9 @@ To demonstrate the last point we extend the `PDOProvider` class a bit:
 As you can see we annotate the constructor of the provider and inject the required constructor data for the `PDO` class into the provider so the provider can use this later for constructing the `PDO` instance. Now we just need to modify our bindings:
 
     $binder->bind('PDO')->toProviderClass('PDOProvider');
-    $binder->bindConstant()->named('pdoDsn')->to('mysql:dbname=testdb;host=127.0.0.1');
-    $binder->bindConstant()->named('pdoUser')->to('root');
-    $binder->bindConstant()->named('pdoPass')->to('secretPassword');
+    $binder->bindConstant('pdoDsn')->to('mysql:dbname=testdb;host=127.0.0.1');
+    $binder->bindConstant('pdoUser')->to('root');
+    $binder->bindConstant('pdoPass')->to('secretPassword');
     
     $injector = $binder->getInjector();
     $app = $injector->getInstance('example\MyApplication');
