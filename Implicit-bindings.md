@@ -22,7 +22,7 @@ Stubbles does not force you to use interfaces in your type hints. If you are alr
 
 When creating an instance of `BMW`, it will automatically have a reference to an instance of `Window` although no special binding has been added.
 
-_Please note that implicit bindings turn into explicit bindings once one of these methods is called:
+_Please note that implicit bindings turn into explicit bindings once one of these methods is called:_
 
  * `net\stubbles\ioc\Binder::hasBinding()`
  * `net\stubbles\ioc\Injector::hasBinding()`
