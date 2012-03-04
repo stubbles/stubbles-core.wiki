@@ -94,7 +94,7 @@ Furthermore, it allows you to centralize and/or modularize the definition of the
 
 To define the concrete implementations is done using an instance of `net\stubbles\ioc\Binder`:
 
-    $binder = new net\stubbles\ioc\bBinder();
+    $binder = new net\stubbles\ioc\Binder();
     $binder->bind('Car')->to('BMW');
     $binder->bind('Tire')->to('Goodyear');
     $binder->bind('Person')->to('Schst');
