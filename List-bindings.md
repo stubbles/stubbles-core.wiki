@@ -17,14 +17,14 @@ This interface has to be implemented by every plugin. Let's assume we have the f
 ```php
 class SecurityPlugin implements Plugin
 {
-   // Implementation of Plugin's methods
+   // Implementation
 }
 ```
 
 ````php
 class AnotherCoolPlugin implements Plugin
 {
-   // Implementation of Plugin's methods
+   // Implementation
 }
 ```
 
