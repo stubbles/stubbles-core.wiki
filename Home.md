@@ -28,6 +28,8 @@ Welcome to the stubbles-core wiki!
 * [[Session-Scope]] The session scope
 * [[Named-Instances]] Named instances
 * [[Constant-Values]] Constant values
+* [[List-Bindings]] List bindings
+* [[Map-Bindings]] Map bindings
 * [[Instances]] Instances
 * [[Custom-Providers]] Custom injection providers
 * [[Apps-Binding-Modules]] Apps and binding modules
