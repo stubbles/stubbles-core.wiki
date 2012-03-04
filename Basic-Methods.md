@@ -47,13 +47,3 @@ The result for exceptions in Stubbles is a bit differant:
         line(integer): 4
         code(integer): 3
     }
-
-## newInstance()
-
-If your class extends from `net\stubbles\lang\BaseObject` it features a static constructor method which can be used to allow method chaining on construction of objects.
-
-    $myClass = MyExampleClass::newInstance('someConstructorArgument')->doSomething();
-
-The `newInstance()` method will create a new instance of the class the method was called on, passing all given arguments to the default constructor of the class.
-
-Please note that this is not part of the default `net\stubbles\lang\Object` definition. 
