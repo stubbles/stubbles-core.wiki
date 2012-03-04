@@ -2,7 +2,7 @@
 
 Session scope means that an instance is only created once in a session, and not a new one for each request.
 
-Stubbles IoC is prepared to support the session scope. It doesn't offer an own session scope implementation, but it's very easy to implement one. For this, the `net\stubbles\ioc\BindingScope` interface has to be implemented, which only consists of one method:
+Stubbles IoC is prepared to support the session scope. It doesn't offer an own session scope implementation, but it's very easy to implement one. For this, the `net\stubbles\ioc\binding\BindingScope` interface has to be implemented, which only consists of one method:
 
     /**
      * returns the requested instance from the scope
@@ -16,8 +16,8 @@ Stubbles IoC is prepared to support the session scope. It doesn't offer an own s
 Within this method the implementation has to decide whether there is already an instance of the class denoted by `$impl` within the session, or if a new instance has to be created. Luckily the creation of the new instance is delegated to `$provider`. An very simplistic approach to implement the session scope might look like that:
 
     namespace example;
-    use net\stubbles\ioc\BindingScope;
     use net\stubbles\ioc\InjectionProvider;
+    use net\stubbles\ioc\binding\BindingScope;
     use net\stubbles\lang\BaseObject;
     use net\stubbles\lang\reflect\BaseReflectionClass;
     
