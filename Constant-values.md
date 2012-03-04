@@ -19,7 +19,7 @@ As in the examples before, you annotated the method that should be used to injec
 
 Now, all that's left to do is specify a binding for the constant `dbParams`:
 
-    $binder->bindConstant()->named('dbParams')->to('mysql:host=localhost;dbname=test');
+    $binder->bindConstant('dbParams')->to('mysql:host=localhost;dbname=test');
     
     $injector = $binder->getInjector();
     $app = $injector->getInstance('MyApplication');
