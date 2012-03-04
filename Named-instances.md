@@ -1,6 +1,6 @@
 # Named instances
 
-For the next example, you have to modify the used classes a little bit:
+For the next example, we will modify the used classes a little bit:
 
  1. Add a new class `Mikey` which implements the `Person` interface
  2. Add a new property `$coDriver` and the matching setter-method to the `BMW` class
@@ -28,7 +28,7 @@ This is the new code:
     }
     // existing classes left out
 
-If you now create an instance of `BMW`, you will get the following object structure:
+If you create an instance of `BMW` with this changed code, you will get the following object structure:
 
     object(BMW)#35 (4) {
       ["driver:protected"]=>
