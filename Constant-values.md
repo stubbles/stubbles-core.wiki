@@ -28,7 +28,7 @@ The `$injector` will now return a configured instance of `MyApplication` with th
 
 The Stubbles IoC container is not meant to replace your own configuration framework, but in some cases, injecting constant values can be helpful or might even be a requirement for your application to work:
 
-Injecting constants works everywhere where `@Named` annotation can be applied.
+Injecting constants works everywhere where the `@Named` annotation can be applied.
 
 It is also possible to retrieve single constant values directly from the binder:
 
