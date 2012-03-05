@@ -93,7 +93,7 @@ If both binding modules are used to configure the same binder the result will be
 
 ## Typed lists
 
-All examples from above refer on how to created typed lists. A typed list means that each entry within the list is of the same type. This is also enforced by Stubbles IoC. If a value gets added which is not of the required type a `net\stubbles\ioc\binding\BindingException` will be thrown when the list is created.
+All examples from above refer on how to create typed lists. A typed list means that each entry within the list is of the same type. This is also enforced by Stubbles IoC. If a value gets added which is not of the required type a `net\stubbles\ioc\binding\BindingException` will be thrown when the list is created.
 
 The type of the list is defined with the value of the `@List` annotation. In the PluginManager above you can see such a definition. The type is also used to identify the list when you add values to it, even though only the type name is used here without the _.class_ addition.
 
