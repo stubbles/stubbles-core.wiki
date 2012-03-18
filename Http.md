@@ -45,7 +45,9 @@ Please note that the call to `connect()` does not open the connection, but estab
     $response = $httpUri->connect()->get();
     $response = $httpUri->connect()->head();
     $response = $httpUri->connect()->post($postBody);
+    $response = $httpUri->connect()->put($putBody);
+    $response = $httpUri->connect()->delete();
 
-For _POST_ there is one required parameter which should contain the post body. Alternatively an associative `array` can be supplied which will be transformed into form post values, which will lead to an automatically added _Content-type: application/x-www-form-urlencoded_ header to the request.
+For _POST_ and _PUT_ there is one required parameter which should contain the post/put body. For _POST_ alternatively an associative `array` can be supplied which will be transformed into form post values, which will lead to an automatically added _Content-type: application/x-www-form-urlencoded_ header to the request.
 
 The response can then be read. It provides access to all single details of the HTTP response.
