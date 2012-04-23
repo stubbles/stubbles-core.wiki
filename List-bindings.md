@@ -57,6 +57,8 @@ $binder->bindList('example\Plugin')
 
 Stubbles IoC will now take care of creating the plugin list and injecting it into the PluginManager. Additionally you don't have to create the concrete values in this place, but defer their creation to Stubbles IoC as well. In this example both the CoolPluginProvider and AnotherCoolPlugin are subject to dependency injection and also created by the Stubbles IoC container.
 
+Alternatively if a value provider is too much you can simply provide the class name - Stubbles IoC will create the instance then and do any necessary injections for this instance.
+
 It is also possible to separate the adding of values to the list over different binding modules:
 
 ```php
