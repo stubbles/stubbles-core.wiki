@@ -23,6 +23,6 @@ Bindings can be defined as follows:
 
 ```php
 $binder->bindMap('example\Plugin')
-       ->withEntry('security', new SecurityPlugin())
+       ->withEntry('security', new SecurityPlugin())  // alternatively: ->withEntry('security', 'example\\SecurityPlugin')
        ->withEntryFromProvider('coolStuff', 'example\\CoolPluginProvider'); // provides AnotherCoolPlugin
 ```
