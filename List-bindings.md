@@ -51,7 +51,7 @@ The PluginManager only knows about the Plugin interface, and never about concret
 
 ```php
 $binder->bindList('example\Plugin')
-       ->withValue(new SecurityPlugin())
+       ->withValue(new SecurityPlugin()) // alternatively: ->withValue('example\\SecurityPlugin')
        ->withValueFromProvider('example\\CoolPluginProvider'); // provides AnotherCoolPlugin
 ```
 
@@ -70,7 +70,7 @@ class BindingModuleOne extends BaseObject implements BindingModule
     public function configure(Binder $binder)
     {
          $binder->bindList('example\Plugin')
-                ->withValue(new SecurityPlugin());
+                ->withValue(new SecurityPlugin());  // alternatively: ->withValue('example\\SecurityPlugin')
     }
 }
 
