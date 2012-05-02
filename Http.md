@@ -40,7 +40,7 @@ A HTTP request to the target URI can be done in the following way:
                                    ->usingHeader('X-Money', 'Euro')
                                    ->get();
 
-Please note that the call to `connect()` does not open the connection, but establishes it locally only.  Rather, it can be used to add some more headers to the request: user agent, referer, cookies or any other header. Only the last method really opens the connection. Currently, _GET_, _HEAD_ and _POST_ requests are supported:
+Please note that the call to `connect()` does not open the connection, but establishes it locally only.  Rather, it can be used to add some more headers to the request: user agent, referer, cookies or any other header. Only the last method really opens the connection. Currently, _GET_, _HEAD_, _POST_, _PUT_ and _DELETE_ requests are supported:
 
     $response = $httpUri->connect()->get();
     $response = $httpUri->connect()->head();
