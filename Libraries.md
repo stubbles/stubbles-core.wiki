@@ -4,5 +4,3 @@ While Stubbles Core is a very basic library, it doesn't provide the real fun stu
 
 * [Stubbles Console](https://github.com/stubbles/stubbles-console) to build command line applications. Currently in beta mode.
 * [Stubbles Log](https://github.com/stubbles/stubbles-log) for writing log files. Currently in beta mode.
-
-Additionally, there is [Stubbles Scripts](https://github.com/stubbles/stubbles-scripts), but you don't need to install it separately. This one comes free with Stubbles Core.
