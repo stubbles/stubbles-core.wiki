@@ -1,4 +1,5 @@
 # Closure bindings
+
 _Available since release 2.1.0._
 
 It might be useful to initialize some values lazy, but using an injection provider would be overblown. This is where closure bindings come in handy:
