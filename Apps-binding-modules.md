@@ -101,3 +101,35 @@ Stubbles IoC already provides a `net\stubbles\ioc\module\ModeBindingModule` whic
 If you need different runtime modes it is advised to extend the mode binding module and overwrite its `protected function getFallbackMode()` method which should provide the mode depending on your requirements and enviroments.
 
 `net\stubbles\ioc\App` already provides a static method `createModeBindingModule()` which can be used to create the mode binding module.
+
+## Dynamic bindings
+_Available since release 2.1.0_
+
+Sometimes it is helpful to define some bindings on the fly in the `__bindings()` method without having to resort to create a separate binding module implementation. Instead of returning a binding module instance or class name, a closure can be returned as well:
+
+    namespace example;
+    use net\stubbles\ioc\App;
+    use net\stubbles\ioc\Binder;
+    class MyApplication extends App
+    {
+        /**
+         * returns a list of binding modules used to wire the object graph
+         *
+         * @param   string  $projectPath
+         * @return  array
+         */
+        public static function __bindings($projectPath)
+        {
+            return array(self::createModeBindingModule(),
+                         new example\StuffRequiredForApplicationBindingModule(),
+                         'example\\other\\MoreStuffBindingModule',
+                         function(Binder $binder)
+                         {
+                             $binder->bindConstant('answer')->to(42);
+                         }
+            );
+        }
+    }
+
+The closure retrieves an instance of `net\stubbles\ioc\Binder` as parameter and can add any kind of binding it likes. This can help in situations where you require one or more bindings for a single app only.
+There is no limitation on how many closures the array to return can contain.
