@@ -31,6 +31,7 @@ Welcome to the stubbles-core wiki!
 * [[List-Bindings]] List bindings
 * [[Map-Bindings]] Map bindings
 * [[Instances]] Instances
+* [[ClosureBinding]] Closure bindings
 * [[Custom-Providers]] Custom injection providers
 * [[Apps-Binding-Modules]] Apps and binding modules
 * [[Apps-Properties]] Apps and properties
