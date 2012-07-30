@@ -157,7 +157,7 @@ Now, the current working directory is available as constant binding under the na
 ## Hostname
 _Available since release 2.1.0._
 
-Similar to the current working directory it might not always be desirable to call `php_uname('n')` in order to retrieve the hostname of the current machine. Also, this only provides a non qualified hostname, whereas sometimes a fully qualified hostname is required. Retrieving this is much harder, as there is no common way to do this regardless of the platform the application is currently running. The properties binding module provides a way of making the hostname available for injection:
+Similar to the current working directory it might not always be desirable to call `php_uname('n')` in order to retrieve the hostname of the current machine. Also, this only provides a non qualified hostname, whereas sometimes a fully qualified hostname is required. Retrieving this is much harder, as there is no common way to do this regardless of the platform the application is currently running on. The properties binding module provides a way of making the hostname available for injection:
 
     namespace example;
     use net\stubbles\ioc\App;
