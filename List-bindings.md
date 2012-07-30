@@ -128,3 +128,14 @@ $binder->bindList('config')
 ## Named bindings and list bindings
 
 It is not possible to annotate list bindings with the `@Named` annotation. As lists already are identified with their own names it is not required to use `@Named` for lists.
+
+## Closure bindings
+
+Starting with release 2.1.0 it is also possible to bind values using closures:
+
+```php
+$binder->bindList('config')
+       ->withValueFromClosure(function() { return 'foo'; });
+```
+
+This comes in handy when a value should be initialized lazy because it's too much effort to create it at the very moment, but using a separate injection provider would be overblown. The code inside the closure has to create the value, it doesn't have any access to the injector, so if there any dependencies they must be available at the moment the closure is created.
