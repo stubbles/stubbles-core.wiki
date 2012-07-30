@@ -138,7 +138,7 @@ Now, a path pointing to _$projectPath/docroot_ becomes available for injection u
 ## Current working directory
 _Available since release 2.1.0._
 
-While the current working directory can be retrieved simply by calling the PHP function `getcwd()` this might not always be desirable, as this makes test case harder to create so that they run on more than just the developer's machine. The properties binding module provides a way of making the current working directory available for injection:
+While the current working directory can be retrieved simply by calling the PHP function `getcwd()` this might not always be desirable, as this makes test cases harder to create so that they run on more than just the developer's machine. The properties binding module provides a way of making the current working directory available for injection:
 
     namespace example;
     use net\stubbles\ioc\App;
