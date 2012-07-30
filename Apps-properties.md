@@ -134,3 +134,43 @@ You can add more pathes using the `addPathType()` method:
     }
 
 Now, a path pointing to _$projectPath/docroot_ becomes available for injection using the _net.stubbles.docroot.path_ constant.
+
+## Current working directory
+_Available since release 2.1.0._
+
+While the current working directory can be retrieved simply by calling the PHP function `getcwd()` this might not always be desirable, as this makes test case harder to create so that they run on more than just the developer's machine. The properties binding module provides a way of making the current working directory available for injection:
+
+    namespace example;
+    use net\stubbles\ioc\App;
+    class MyApplication extends App
+    {
+        public static function __bindings($projectPath)
+        {
+            return array(self::createPropertiesBindingModule($projectPath)
+                             ->withCurrentWorkingDirectory()
+            );
+        }
+    }
+
+Now, the current working directory is available as constant binding under the name `net.stubbles.cwd`.
+
+## Hostname
+_Available since release 2.1.0._
+
+Similar to the current working directory it might not always be desirable to call `php_uname('n')` in order to retrieve the hostname of the current machine. Also, this only provides a non qualified hostname, whereas sometimes a fully qualified hostname is required. Retrieving this is much harder, as there is no common way to do this regardless of the platform the application is currently running. The properties binding module provides a way of making the hostname available for injection:
+
+    namespace example;
+    use net\stubbles\ioc\App;
+    class MyApplication extends App
+    {
+        public static function __bindings($projectPath)
+        {
+            return array(self::createPropertiesBindingModule($projectPath)
+                             ->withHostname()
+            );
+        }
+    }
+
+This makes both the non and the fully qualified hostname available as constant bindings. The name for the non qualified hostname is `net.stubbles.hostname.nq`, whereas the name for the fully qualified hostname is `net.stubbles.hostname.fq`.
+
+Please note: the method will try different ways to resolve the hostname. While non qualified hostname can be guaranteed to be available, the fully qualified hostname might be empty in case it could not be retrieved. Your application should be able to react on such a situation. 
