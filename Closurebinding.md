@@ -19,3 +19,6 @@ For class bindings the closure binding can be combined with scopes:
 
     $binder->bind('Person')->toClosure(function() { return new Schst(); })->asSingleton();
 
+Closure bindings are also available for constant bindings:
+
+    $binder->bindConstant('answer')->toClosure(function() { return 42; });
