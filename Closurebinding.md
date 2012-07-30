@@ -1,4 +1,4 @@
-# Closure bindings
+## Closure bindings
 
 _Available since release 2.1.0._
 
