@@ -124,4 +124,6 @@ Using the method syntax with `get` has the advantage that a default value can be
 
     echo $annotation->getAwesomeness('Roland TB-303'); // prints "Roland TB-303"
 
+The default value for the `is` method syntax is `false`.
+
 If values are optional their existence can be checked: `$annotation->hasValueByName('bar')` returns `true` if a value with the name _bar_ is set, and `false` otherwise.
