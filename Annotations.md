@@ -17,7 +17,7 @@ Annotations can be defined on every element that can get a docblock comment: fun
          * an example property
          *
          * @var  string
-         * @AnnotationWithValues(bar='dummy', baz=42)
+         * @AnnotationWithValues(bar='dummy', baz=42, required=true)
          */
         protected $bar;
     
@@ -47,8 +47,8 @@ In the above example you can see five different ways of defining an annotation. 
 
  * **_@MyAnnotation_**
 This is an annotation without any value.
- * **_@AnnotationWithValues(bar='dummy', baz=42)_**
-This annotation has two values with the parameters bar and baz. One is a string, the other is an integer.
+ * **_@AnnotationWithValues(bar='dummy', baz=42, required=true)_**
+This annotation has two values with the parameters bar, baz and required. One is a string, the other is an integer, and the last a boolean.
  * **_@AnnotationWithOneValue("anotherDummy")_**
 This annotation has only a single string value.
  * **_@CastedAnnotation[MyAnnotation]_**
@@ -82,21 +82,46 @@ To get information about annotated elements use the Stubbles reflection classes:
     }
 
     $refProperty = $refClass->getProperty('bar');
-    if ($refProperty ->hasAnnotation('AnnotationWithValues') == true) {
-        var_dump($refProperty ->getAnnotation('AnnotationWithValues'));
+    if ($refProperty->hasAnnotation('AnnotationWithValues') == true) {
+        var_dump($refProperty->getAnnotation('AnnotationWithValues'));
     }
 
     $refProperty = $refClass->getProperty('baz');
-    if ($refProperty ->hasAnnotation('AnnotationWithValues') == true) {
-        var_dump($refProperty ->getAnnotation('AnnotationWithValues'));
+    if ($refProperty->hasAnnotation('AnnotationWithValues') == true) {
+        var_dump($refProperty->getAnnotation('AnnotationWithValues'));
     }
 
     $refMethod = $refClass->getMethod('aMethod');
-    if ($refMethod ->hasAnnotation('CastedAnnotation') == true) {
-        var_dump($refMethod ->getAnnotation('CastedAnnotation'));
+    if ($refMethod->hasAnnotation('CastedAnnotation') == true) {
+        var_dump($refMethod->getAnnotation('CastedAnnotation'));
     }
 
     $refParameters = $refMethod->getParameters();
     if (refParameters[0]->hasAnnotation('ParamAnnotation') == true) {
         var_dump($refParameters[0]->getAnnotation('ParamAnnotation'));
     }
+
+## Read values from annotations
+
+As seen above annotations can have values. If we take the `@AnnotationWithValues` from the class above this is how you can access them:
+
+    $annotation = $refClass->getProperty('bar')->getAnnotation('AnnotationWithValues');
+    echo $annotation->getBar(); // prints "dummy"
+    echo $annotation->bar; // prints "dummy"
+    echo $annotation->getValueByName('bar'); // prints "dummy"
+    if ($annotation->isRequired()) {
+        echo 'Required!';
+    }
+
+
+This are the possibilities:
+* Boolean values they can be retrieved using the method `is` followed by their name.
+* Any other value types can be retrieved using the method `get` followed by their name, as property of the annotation class, or using the `getValueByName()` method.
+
+In case the annotation has an unnamed value only it can be retrieved using `$annotation->value` or `$annotation->getValue()`.
+
+Using the method syntax with `get` has the advantage that a default value can be supplied which will be returned in case a value with this name is not set:
+
+    echo $annotation->getAwesomeness('Roland TB-303'); // prints "Roland TB-303"
+
+If values are optional their existence can be checked: `$annotation->hasValueByName('bar')` returns `true` if a value with the name _bar_ is set, and `false` otherwise.
