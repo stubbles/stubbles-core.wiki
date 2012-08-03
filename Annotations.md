@@ -116,7 +116,7 @@ As seen above annotations can have values. If we take the `@AnnotationWithValues
 
 These are the possibilities:
 * Boolean values can be retrieved using the method `is` followed by their name.
-* Any other value types can be retrieved using the method `get` followed by their name, as property of the annotation class, or using the `getValueByName()` method.
+* Any other value types can be retrieved using the method `get` followed by their name, as property of the annotation class, or using the `getValueByName()` method. _Please note that boolean values can also be retrieved using the `get` method syntax, but most times it just doesn't look that good: `getRequired()` has a different connotation than `isRequired()` from the point of view of the reader of your code._
 
 In case the annotation has an unnamed value only it can be retrieved using `$annotation->value` or `$annotation->getValue()`.
 
