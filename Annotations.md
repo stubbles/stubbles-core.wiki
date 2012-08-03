@@ -56,6 +56,8 @@ A casted annotation can be used distinguish between a marker and a hint which co
  * **_@ParamAnnotation{param}(key='value')_**
 This annotation is a parameter annotation defined for the parameter `$param` of the method `aMethod()`. The name in the curly braces denotes the name of the parameter this annotation is for. Please be aware that this annotation is not available when retrieving it via `ReflectionMethod::getAnnotation('ParamAnnotation')`, this will result in a `ReflectionException`.
 
+In contrast to other implementations it is not required to create a separate class for the annotation.
+
 ## Parameter types
 
 The parameters can be one of the following types:
@@ -127,3 +129,9 @@ Using the method syntax with `get` has the advantage that a default value can be
 The default value for the `is` method syntax is `false`.
 
 If values are optional their existence can be checked: `$annotation->hasValueByName('bar')` returns `true` if a value with the name _bar_ is set, and `false` otherwise.
+
+## Annotation cache
+
+As parsing annotations is quite expensive Stubbles will cache annotations once they are read. This means if you change an annotation in your code it doesn't become effective immediately. You will have to clear the cache using `vendor/bin/clearCache`.
+
+If you perform an update with Composer and you registered the scripts as defined in the [[Installation]] guide the cache will be cleared automatically.
