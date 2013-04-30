@@ -6,8 +6,7 @@ Welcome to the stubbles-core wiki!
 * [[Requirements]] Requirements for Stubbles
 * [[Installation]] Installation guide
 * [[Upgrades]] Upgrade guide
-* [[Directory-Layout]] Directory layout of Stubbles-based applications
-* [[Libraries]] Stubbles libraries 
+* [[Directory-Layout]] Directory layout of Stubbles-based applications 
 
 ## Stubbles Core core features
 * [[Basic-Methods]] Basic methods provided by Stubbles base classes
