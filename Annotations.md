@@ -158,6 +158,8 @@ The first function must return the stored annotation data. If no such data is pr
 
 The second function must store passed annotation data. It doesn't need to take care about serialization, as it already receives a serialized representation.
 
+Please note that if you use a persistent annotation cache that you need to be able to clear this cache, as changes in your code on annotations will not lead to an update of the cached data. This might lead to confusion on why a changed annotation will not be respected when the code is executed.
+
 _Applies to versions < 2.2.0_
 
 As parsing annotations is quite expensive Stubbles will cache annotations once they are read. This means if you change an annotation in your code it doesn't become effective immediately. You will have to clear the cache using `vendor/bin/clearCache`.
