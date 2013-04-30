@@ -132,6 +132,34 @@ If values are optional their existence can be checked: `$annotation->hasValueByN
 
 ## Annotation cache
 
+_Applies to versions >= 2.2.0_
+
+As parsing annotations is quite expensive Stubbles will cache annotations once they are read. However, the cache by default works only on a per request base and is not persistent. In order to make the annotation cache persistent between different requests the application needs to provide an annotation cache persistence.
+
+The simplest way to do so is to call `AnnotationCache::startFromFileCache('/path/to/some/cachefile.cache')` which will then use the file named in the argument to persist the annotation cache inbetween requests.
+
+If a cache file doesn't suit your needs you can also provide a different persistence. To do so, you need to call `AnnotationCache::start()` and provide two functions, one which is able to read the data and return it, and another one which can receive data and store it. For a file cache implementation, this would look like this:
+```
+AnnotationCache::start(function() use($cacheFile)
+                       {
+                           if (file_exists($cacheFile)) {
+                               return file_get_contents($cacheFile);
+                           }
+
+                           return null;
+                       },
+                       function($annotationData) use($cacheFile)
+                       {
+                           file_put_contents($cacheFile, $annotationData);
+                        }
+);
+``` 
+The first function must return the stored annotation data. If no such data is present it must return null. In case the stored annotation data can't be unserialized into an array the `AnnotationCache::start()` method will throw a `net\stubbles\lang\exception\RuntimeException`.
+
+The second function must store passed annotation data. It doesn't need to take care about serialization, as it already receives a serialized representation.
+
+_Applies to versions < 2.2.0_
+
 As parsing annotations is quite expensive Stubbles will cache annotations once they are read. This means if you change an annotation in your code it doesn't become effective immediately. You will have to clear the cache using `vendor/bin/clearCache`.
 
 If you perform an update with Composer and you registered the scripts as defined in the [[Installation]] guide the cache will be cleared automatically.
