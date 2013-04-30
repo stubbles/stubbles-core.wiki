@@ -8,10 +8,13 @@ In the _requirements_ section, add the following dependency:
 
 with _$VERSION_ being one of the versions available at [Packagist](http://packagist.org/packages/stubbles/core).
 
-In the _scripts_ section, add the following scripts:
+> _Applies to versions < 2.2.0 only_
+> 
+> In the _scripts_ section, add the following scripts:
+> 
+>     "post-install-cmd": "org\\stubbles\\scripts\\ComposerScripts::postInstall",
+>     "post-update-cmd": "org\\stubbles\\scripts\\ComposerScripts::postUpdate"
 
-    "post-install-cmd": "org\\stubbles\\scripts\\ComposerScripts::postInstall",
-    "post-update-cmd": "org\\stubbles\\scripts\\ComposerScripts::postUpdate"
 
 Run Composer to get Stubbles Core:
 
