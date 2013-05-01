@@ -8,7 +8,7 @@ In the _requirements_ section, add the following dependency:
 
 with _$VERSION_ being one of the versions available at [Packagist](http://packagist.org/packages/stubbles/core).
 
-> _Applies to versions < 2.2.0 only_
+> _Applies to versions < 3.0.0 only_
 > 
 > In the _scripts_ section, add the following scripts:
 > 
