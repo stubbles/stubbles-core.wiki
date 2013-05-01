@@ -47,9 +47,3 @@ Welcome to the stubbles-core wiki!
  * [[HTTP]] Working with HTTP URIs
  * [[Sockets]] Socket operations
  * [[Network-Utility]] Other utility classes
-
-## Cache
- * [[Using-Cache]] Using the cache
- * [[Configure-Cache]] Configure the cache
- * [[Cache-Strategy]] Cache strategies
- * [[Cache-Storage]] Cache storages
