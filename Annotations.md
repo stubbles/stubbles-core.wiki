@@ -132,7 +132,7 @@ If values are optional their existence can be checked: `$annotation->hasValueByN
 
 ## Annotation cache
 
-_Applies to versions >= 2.2.0_
+_Applies to versions >= 3.0.0_
 
 As parsing annotations is quite expensive Stubbles will cache annotations once they are read. However, the cache by default works only on a per request base and is not persistent. In order to make the annotation cache persistent between different requests the application needs to provide an annotation cache persistence.
 
@@ -160,7 +160,7 @@ The second function must store passed annotation data. It doesn't need to take c
 
 **Please note that if you use a persistent annotation cache that you need to be able to clear this cache, as changes in your code on annotations will not lead to an update of the cached data. This might lead to confusion on why a changed annotation will not be respected when the code is executed.**
 
-_Applies to versions < 2.2.0_
+_Applies to versions < 3.0.0_
 
 As parsing annotations is quite expensive Stubbles will cache annotations once they are read. This means if you change an annotation in your code it doesn't become effective immediately. You will have to clear the cache using `vendor/bin/clearCache`.
 
