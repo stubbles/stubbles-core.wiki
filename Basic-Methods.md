@@ -1,3 +1,5 @@
+_Applies to versions < 3.0.0 only_
+
 Nearly every class in Stubbles implements the `net\stubbles\lang\Object` interface. This allows to have some common methods for simple operations on objects, e.g. comparing via `equals($compare)` and basic object-to-string conversion via `__toString()`.
 
 In Stubbles two base classes implementing this interface exist: `net\stubbles\lang\BaseObject` and `net\stubbles\lang\exception\Exception`. While the latter one is the base class of all exceptions in Stubbles the former one is used as base class for all other classes except noted otherwise.
