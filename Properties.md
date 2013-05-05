@@ -5,6 +5,11 @@ The `net\stubbles\lang\Properties` class provides a convenient way to read prope
     $properties = Properties::fromString($propertyString);
     $properties = Properties::fromFile('path/to/properties.ini');
 
+Since release 3.1.0 one can also use the following functions:
+
+    $properties = net\stubbles\lang\parseProperties($propertyString);
+    $properties = net\stubbles\lang\readPropertiesFile('path/to/properties.ini');
+
 Properties consist of sections, which each has a list of key-value pairs. Suppose the following properties file:
 
     [config]
