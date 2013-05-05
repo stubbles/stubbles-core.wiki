@@ -106,7 +106,7 @@ Often, it is also useful to get pathes injected so that they are not fixed withi
 
 By default, the properties binding module will provide constants for three different pathes:
 
- * cache, _net.stubbles.cache.path_, pointing to _$projectPath/cache_
+ * cache, _net.stubbles.cache.path_, pointing to _$projectPath/cache_ (_only in versions < 3.1.0_)
  * config, _net.stubbles.config.path_, pointing to _$projectPath/config_
  * log, _net.stubbles.log.path_, pointing to _$projectPath/log_
 
