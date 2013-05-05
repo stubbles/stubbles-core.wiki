@@ -20,6 +20,22 @@ To stay within the extended reflection layer all methods that return another cla
 
 Any other methods of the default PHP reflection classes remain as they are.
 
+## Reflection via `net\stubbles\lang\reflect()`
+
+_Available since release 3.1.0_
+
+To provide more convenience a function `net\stubbles\lang\reflect()` is provided. It allows to reflect classes, objects and methods:
+
+    $refClass  = net\stubbles\lang\reflect('some\interesting\UserDefinedClass'); // creates instance of net\stubbles\lang\reflect\ReflectionClass
+    $refObject = net\stubbles\lang\reflect($someObjectInstance); // creates instance of net\stubbles\lang\reflect\ReflectionObject
+    $refMethod = net\stubbles\lang\reflect('some\interesting\UserDefinedClass', 'aMethod'); // creates instance of net\stubbles\lang\reflect\ReflectionMethod
+    $refMethod = net\stubbles\lang\reflect($someObjectInstance, 'aMethod'); // same as line before
+
+Additionally, one can use `net\stubbles\lang\reflectConstructor()` to access the constructor of a class:
+
+    $refMethod =  net\stubbles\lang\reflectConstructor('some\interesting\UserDefinedClass'); // same as net\stubbles\lang\reflect('some\interesting\UserDefinedClass', '__construct');
+    $refMethod =  net\stubbles\lang\reflectConstructor($someObjectInstance); // same as net\stubbles\lang\reflect('some\interesting\UserDefinedClass', '__construct');
+
 ## Getting informations about annotations
 
 The extended reflection API offers you something which the default PHP implementation does not have and probably will never have: [annotations](http://en.wikipedia.org/wiki/Annotations) (see [Java annotations](http://en.wikipedia.org/wiki/Java_annotation) for more details how to use this in a programming language). Two additional methods are provided by classes implementing the `net\stubbles\lang\reflect\annotation\Annotatable` interface:
