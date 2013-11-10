@@ -8,16 +8,7 @@ In the _require_ section, add the following dependency:
 
 with _$VERSION_ being one of the versions available at [Packagist](http://packagist.org/packages/stubbles/core).
 
-> _Applies to versions < 3.0.0 only_
-> 
-> In the _scripts_ section, add the following scripts:
-> 
->     "post-install-cmd": "org\\stubbles\\scripts\\ComposerScripts::postInstall",
->     "post-update-cmd": "org\\stubbles\\scripts\\ComposerScripts::postUpdate"
-
-
 Run Composer to get Stubbles Core:
 
     php composer.phar install
 
-After that you should find a directory `cache` in your application root. You should set your SCM to ignore it.
