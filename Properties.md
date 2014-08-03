@@ -7,8 +7,8 @@ The `net\stubbles\lang\Properties` class provides a convenient way to read prope
 
 Since release 3.1.0 one can also use the following functions:
 
-    $properties = net\stubbles\lang\parseProperties($propertyString);
-    $properties = net\stubbles\lang\parsePropertiesFile('path/to/properties.ini');
+    $properties = stubbles\lang\parseProperties($propertyString);
+    $properties = stubbles\lang\parsePropertiesFile('path/to/properties.ini');
 
 Properties consist of sections, which each has a list of key-value pairs. Suppose the following properties file:
 
@@ -82,4 +82,8 @@ This works also with letters and reverse order:
     letters = a..e
     letter_reverse = e..a
     numbers_reverse = 5..1
+
+## Passwords
+
+Since release 4.0.0, properties with key `password` will be stored as an instance of `stubbles\lang\SecureString`. This will also be the return value when requesting the value of such a property.
 
