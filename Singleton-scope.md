@@ -2,7 +2,7 @@
 
 Multiple calls to `$injector->getInstance('Car');` will return different objects. In most cases, this is probably what you want, as the IoC framework behaves like the `new` operator. If you want to create only one instance of the `BMW` class, you can easily convert the `BMW` class to a [singleton](http://en.wikipedia.org/wiki/Singleton_pattern).
 
-    $binder = new net\stubbles\ioc\Binder();
+    $binder = new stubbles\ioc\Binder();
     $binder->bind('Car')->to('BMW')->asSingleton();
     // other bindings
     
@@ -30,7 +30,7 @@ Another way to treat a class as a singleton is using the `@Singleton` annotation
 
 The following code will now create two instances of the class `BMW`, but both should have a reference to the same `Schst` instance:
 
-    $binder = new net\stubbles\ioc\Binder();
+    $binder = new stubbles\ioc\Binder();
     $binder->bind('Car')->to('BMW');
     // other bindings
     
