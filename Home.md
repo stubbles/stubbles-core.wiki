@@ -41,7 +41,7 @@ Welcome to the stubbles-core wiki!
  * [[Filter-Streams]] Filtering streams
 
 ## Networking
- * [[URI]] Working with URIs
- * [[HTTP]] Working with HTTP URIs
- * [[Sockets]] Socket operations
- * [[Network-Utility]] Other utility classes
+ * [Working with URIs](wiki/URI)
+ * [Working with HTTP URIs](wiki/HTTP) 
+ * [Socket operations](wiki/Sockets)
+ * [Other utility classes](wiki/Network-Utility)
