@@ -7,7 +7,6 @@ Welcome to the stubbles-core wiki!
 * [[Installation]] Installation guide
 
 ## Stubbles Core core features
-* [[Basic-Methods]] Basic methods provided by Stubbles base classes
 * [[Extendend-Reflection]] Extended reflection
 * [[Annotations]] Annotations
 * [[Enums]] Enums
