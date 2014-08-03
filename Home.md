@@ -45,21 +45,7 @@ Welcome to the stubbles-core wiki!
 _Available since release 4.0.0_
 
  * Introduction
- * List of available predicates
-  * CallablePredicate
-  * Contains
-  * Equals
-  * IsExistingDirectory
-  * IsExistingFile
-  * IsExistingHttpUri
-  * IsHttpUri
-  * IsIpAddress
-  * IsIpV4Address
-  * IsIpV6Address
-  * IsMailAddress
-  * IsOneOf
-  * Regex
-
+ * [List of available predicates](wiki/AvailablePredicates)
 
 ## Networking
  * [Working with URIs](wiki/URI)
