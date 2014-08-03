@@ -3,17 +3,18 @@ Welcome to the stubbles-core wiki!
 # Documentation
 
 ## Introduction
-* [[Requirements]] Requirements for Stubbles
-* [[Installation]] Installation guide
+* [Requirements](wiki/Requirements)
+* [Installation](wiki/Installation)
 
 ## Stubbles Core core features
-* [[Extendend-Reflection]] Extended reflection
-* [[Annotations]] Annotations
-* [[Enums]] Enums
-* [[Properties]] Properties and property files
-* [[Runtime-Modes]] Runtime modes
+* [Extended reflection](wiki/Extendend-Reflection)
+* [Annotations](wiki/Annotations)
+* [Enums](wiki/Enums)
+* [Properties and property files](wiki/Properties)
+* [Runtime modes](wiki/Runtime-Modes)
 * [[Resource-Loader]] Resourceloader
-* [[Exceptions]] Exception library
+* [[SecureString]] SecureString
+* [Exception library](wiki/Exceptions)
 
 ## Inversion of Control container
 * [[Introduction]] Introduction to Stubbles IoC
