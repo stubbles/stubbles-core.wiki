@@ -34,9 +34,9 @@ Welcome to the stubbles-core wiki!
 * [[Apps-Properties]] Apps and properties
 
 ## Streams
- * [[Stream-Interfaces]] Interfaces and methods
- * [[File-Stream]] File related streams
- * [[Memory-Stream]] Memory streams
+ * [Interfaces and methods](wiki/Stream-Interfaces)
+ * [File related streams](wiki/File-Stream)
+ * [Memory streams](wiki/Memory-Stream)
  * [[Stream-Factories]] Stream factories
  * [[Filter-Streams]] Filtering streams
 
