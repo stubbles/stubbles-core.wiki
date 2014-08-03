@@ -24,6 +24,6 @@ When creating an instance of `BMW`, it will automatically have a reference to an
 
 _Please note that implicit bindings turn into explicit bindings once one of these methods is called:_
 
- * `net\stubbles\ioc\Binder::hasBinding()`
- * `net\stubbles\ioc\Injector::hasBinding()`
- * `net\stubbles\ioc\Injector::getInstance()`
+ * `stubbles\ioc\Binder::hasBinding()`
+ * `stubbles\ioc\Injector::hasBinding()`
+ * `stubbles\ioc\Injector::getInstance()`
