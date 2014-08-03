@@ -2,7 +2,7 @@
 
 Stubbles has the following requirements:
 
-* [PHP 5.3](http://php.net/)
+* [PHP 5.4](http://php.net/)
 * [Composer](https://github.com/composer/composer)
 
 
