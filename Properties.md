@@ -85,5 +85,43 @@ This works also with letters and reverse order:
 
 ## Passwords
 
+_Available since release 4.0.0_
+
 Since release 4.0.0, properties with key `password` will be stored as an instance of `stubbles\lang\SecureString`. This will also be the return value when requesting the value of such a property.
+
+## Modifiable properties
+
+_Available since release 1.7.0_
+
+By default properties are read only. In case you need modifiable properties use the `stubbles\lang\ModifiableProperties` class. It provides means to set property values:
+
+### setSection($section, array $data)
+
+Sets a complete section with given section name. In case this section already exists it will be replaced.
+
+### setValue($section, $name, $value)
+
+Sets a single property value.
+
+### setBooleanValue($section, $name, $value)
+
+Sets a single property to a boolean value in a way that it can be read properly by `parseBool()`.
+
+### setArrayValue($section, $name, array $value)
+
+Sets an array property to a value in a way that it can be read properly by `parseArray()`.
+
+### setHashValue($section, $name, array $hash)
+
+Sets a map property to a value in a way that it can be read properly by `parseHash()`.
+
+### setRangeValue($section, $name, array $range)
+
+Sets a range property to a value in a way that it can be read properly by `parseRange()`.
+
+### unmodifiable()
+
+_Available since release 4.0.0_
+
+Returns an unmodifiable instance from the modifiable properties.
 
