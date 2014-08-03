@@ -2,9 +2,9 @@
 
 In some rare cases there are dependencies that should not or could not be created by the Stubbles IoC container, as they are complex to create. One example could be database connection objects, like `PDO` instances. In some cases you might already have a factory which creates and configures objects for you and you do not want to completely switch to the IoC container but integrate your factory so it can provide the objects for the container.
 
-To hook into the creation of the dependencies, you may write you own custom provider by implementing the `net\stubbles\ioc\InjectionProvider` interface. This interface requires you to implement one method only:
+To hook into the creation of the dependencies, you may write you own custom provider by implementing the `stubbles\ioc\InjectionProvider` interface. This interface requires you to implement one method only:
 
-    interface InjectionProvider extends Object {
+    interface InjectionProvider {
         public function get($name = null);
     }
 
@@ -27,12 +27,11 @@ The class `MyApplication` requires an instance of [PDO](http://www.php.net/pdo).
 The solution is to implement a provider, which creates the `PDO` instance:
 
     namespace example;
-    use net\stubbles\ioc\InjectionProvider;
-    use net\stubbles\lang\BaseObject;
+    use stubbles\ioc\InjectionProvider;
     /**
      * Provider to create PDO instances
      */ 
-    class PDOProvider extends BaseObject implements InjectionProvider {
+    class PDOProvider implements InjectionProvider {
     
         public function get($name = null) {
             // get the connection parameters from any source
@@ -69,12 +68,11 @@ To demonstrate the last point we extend the `PDOProvider` class a bit:
 
     
     namespace example;
-    use net\stubbles\ioc\InjectionProvider;
-    use net\stubbles\lang\BaseObject;
+    use stubbles\ioc\InjectionProvider;
     /**
      * Provider to create PDO instances
      */ 
-    class PDOProvider extends BaseObject implements InjectionProvider {
+    class PDOProvider implements InjectionProvider {
         protected $dsn, $user, $pass;
     
         /**
