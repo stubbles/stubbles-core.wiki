@@ -40,6 +40,27 @@ Welcome to the stubbles-core wiki!
  * [[Stream-Factories]] Stream factories
  * [[Filter-Streams]] Filtering streams
 
+## Predicates
+
+_Available since release 4.0.0_
+
+ * Introduction
+ * List of available predicates
+  * CallablePredicate
+  * Contains
+  * Equals
+  * IsExistingDirectory
+  * IsExistingFile
+  * IsExistingHttpUri
+  * IsHttpUri
+  * IsIpAddress
+  * IsIpV4Address
+  * IsIpV6Address
+  * IsMailAddress
+  * IsOneOf
+  * Regex
+
+
 ## Networking
  * [Working with URIs](wiki/URI)
  * [Working with HTTP URIs](wiki/HTTP) 
