@@ -70,7 +70,7 @@ The parameters can be one of the following types:
 
  * **_boolean_**: If you assign `true` or `false` to a paramter without enclosing it in quotes, it will be converted to a boolean value: `foo=true,bar=false`
 
- * **_net\stubbles\lang\reflect\ReflectionClass_**: It is also possible to specify a class name as a parameter value: `clazz=example\more\MyExample.class`
+ * **_stubbles\lang\reflect\ReflectionClass_**: It is also possible to specify a class name as a parameter value: `clazz=example\more\MyExample.class`
 
  * **_Constants_**: simply use `foo=BAR_CONST`. If `BAR_CONST` has been defined earlier as a constant than the result value of foo will be the value of the constant. If no constant is found the result value of foo will be BAR_CONST.
 
@@ -78,7 +78,7 @@ The parameters can be one of the following types:
 
 To get information about annotated elements use the Stubbles reflection classes:
 
-    $refClass = new net\stubbles\lang\reflect\ReflectionClass('Foo');
+    $refClass = new stubbles\lang\reflect\ReflectionClass('Foo');
     if ($refClass->hasAnnotation('MyAnnotation') == true) {
         var_dump($refClass->getAnnotation('MyAnnotation'));
     }
@@ -136,11 +136,11 @@ _Applies to versions >= 3.0.0_
 
 As parsing annotations is quite expensive Stubbles will cache annotations once they are read. However, the cache by default works only on a per request base and is not persistent. In order to make the annotation cache persistent between different requests the application needs to provide an annotation cache persistence.
 
-The simplest way to do so is to call `AnnotationCache::startFromFileCache('/path/to/some/cachefile.cache')` which will then use the file named in the argument to persist the annotation cache inbetween requests.
+The simplest way to do so is to call `stubbles\lang\persistAnnotationsInFile('/path/to/some/cachefile.cache')` which will then use the file named in the argument to persist the annotation cache inbetween requests.
 
-If a cache file doesn't suit your needs you can also provide a different persistence. To do so, you need to call `AnnotationCache::start()` and provide two functions, one which is able to read the data and return it, and another one which can receive data and store it. For a file cache implementation, this would look like this:
+If a cache file doesn't suit your needs you can also provide a different persistence. To do so, you need to call `stubbles\lang\persistAnnotations()` and provide two functions, one which is able to read the data and return it, and another one which can receive data and store it. For a file cache implementation, this would look like this:
 ```
-AnnotationCache::start(function() use($cacheFile)
+stubbles\lang\persistAnnotations(function() use($cacheFile)
                        {
                            if (file_exists($cacheFile)) {
                                return file_get_contents($cacheFile);
@@ -154,7 +154,7 @@ AnnotationCache::start(function() use($cacheFile)
                         }
 );
 ``` 
-The first function must return the stored annotation data. If no such data is present it must return null. In case the stored annotation data can't be unserialized into an array the `AnnotationCache::start()` method will throw a `net\stubbles\lang\exception\RuntimeException`.
+The first function must return the stored annotation data. If no such data is present it must return null. In case the stored annotation data can't be unserialized into an array the `stubbles\lang\persistAnnotations()` method will throw a `stubbles\lang\exception\RuntimeException`.
 
 The second function must store passed annotation data. It doesn't need to take care about serialization, as it already receives a serialized representation.
 
