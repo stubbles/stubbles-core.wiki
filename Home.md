@@ -17,20 +17,20 @@ Welcome to the stubbles-core wiki!
 * [Exception library](wiki/Exceptions)
 
 ## Inversion of Control container
-* [[Introduction]] Introduction to Stubbles IoC
-* [[Optional-Injection]] Optional injection
-* [[Implicit-Bindings]] Implicit bindings
-* [[Default-Implementations]] Default implementations
-* [[Singleton-Scope]] The singleton scope
-* [[Session-Scope]] The session scope
-* [[Named-Instances]] Named instances
-* [[Constant-Values]] Constant values
-* [[List-Bindings]] List bindings
-* [[Map-Bindings]] Map bindings
-* [[Instances]] Instances
-* [[ClosureBinding]] Closure bindings
-* [[Custom-Providers]] Custom injection providers
-* [[Apps-Binding-Modules]] Apps and binding modules
+* [Introduction to Stubbles IoC](wiki/Introduction)
+* [Optional injection](wiki/Optional-Injection)
+* [Implicit bindings](wiki/Implicit-Bindings)
+* [Default implementations](wiki/Default-Implementations)
+* [The singleton scope](wiki/Singleton-Scope)
+* [The session scope](wiki/Session-Scope)
+* [Named instances](wiki/Named-Instances)
+* [Constant values](wiki/Constant-Values) 
+* [List bindings](wiki/List-Bindings)
+* [Map bindings](wiki/Map-Bindings)
+* [Instances](wiki/Instances)
+* [Closure bindings](wiki/ClosureBinding)
+* [Custom injection providers](wiki/Custom-Providers)
+* [Apps and binding modules](wiki/Apps-Binding-Modules)
 * [[Apps-Properties]] Apps and properties
 
 ## Streams
