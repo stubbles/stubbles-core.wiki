@@ -13,7 +13,7 @@ Welcome to the stubbles-core wiki!
 * [Properties and property files](wiki/Properties)
 * [Runtime modes](wiki/Runtime-Modes)
 * [[Resource-Loader]] Resourceloader
-* [[SecureString]] SecureString
+* [SecureString](wiki/SecureString)
 * [Exception library](wiki/Exceptions)
 
 ## Inversion of Control container
