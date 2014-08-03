@@ -1,19 +1,21 @@
 # Working with HTTP URIs
 
-While the basic implementation for [[Uri]]s already provides useful help when working with URIs, sometimes one needs slightly better support for HTTP URIs. Stubbles Core provides `net\stubbles\peer\http\HttpUri` for such cases.
+While the basic implementation for [[Uri]]s already provides useful help when working with URIs, sometimes one needs slightly better support for HTTP URIs. Stubbles Core provides `stubbles\peer\http\HttpUri` for such cases.
 
 New instances can be created via `HttpUri::fromString('http://example.net/');`. The following rules apply:
 
  * If the supplied uri string is empty no instance will be returned, but `null` instead.
- * If the supplied uri string is not a valid HTTP URI a `net\stubbles\peer\MalformedUriException` will be thrown.
- * For all other cases, an instance of `net\stubbles\peer\http\HttpUri` is returned.
+ * If the supplied uri string is not a valid HTTP URI a `stubbles\peer\MalformedUriException` will be thrown.
+ * For all other cases, an instance of `stubbles\peer\http\HttpUri` is returned.
 
-In order for a uri string to be a valid URI it must adhere to the specification laid out in [RFC 3986](https://www.ietf.org/rfc/rfc3986.txt). Additionally, the scheme must be either _http_ or _https_. Any uri strings with other schemes are rejected and lead to a thrown `net\stubbles\peer\MalformedUriException`.
+In order for a uri string to be a valid URI it must adhere to the specification laid out in [RFC 7230](https://www.ietf.org/rfc/rfc7230.txt). Any uri strings with other schemes than _http_ or _https_ are rejected and lead to a thrown `stubbles\peer\MalformedUriException`.
+
+Additionally, instances can be created using `HttpUri::fromParts($scheme, $host, $port = null, $path = '/', $queryString = null)`. _(Available since release 4.0.0.)_
 
 ## Rules for specific methods
 
  * `hasDefaultPort()` returns `true` if the scheme is _http_ and the port is 80. In case no port was originally supplied, port 80 is assumed. The method also returns `true` if the scheme is _https_ and the port is 443. In case no port was originally supplied, port 443 is assumed. In any other case the method returns `false`.
- * `getPort()` will return the port if it was originally supplied. If it was not supplied and scheme is _http_ return value will be 80, and if scheme  is _https_ return value will be 443.
+ * `port()` will return the port if it was originally supplied. If it was not supplied and scheme is _http_ return value will be 80, and if scheme  is _https_ return value will be 443.
 
 ## Changing portions of the HTTP URI
 
@@ -28,8 +30,8 @@ The current scheme can be checked with `isHttp()` and `isHttps()`.
 
 Additionally, the class provides possibilities to establish connections to the name HTTP URI:
 
- * `openSocket()` will create a `net\stubbles\peer\Socket` instance to which one can connect. See [[Sockets]] for more details.
- * `connect()` provides higher level access with a full HTTP connection. The method can optionally take an instance of `net\stubbles\peer\HeaderList` from which headers will be applied to the request.
+ * `openSocket()` will create a `stubbles\peer\Socket` instance to which one can connect. See [[Sockets]] for more details.
+ * `connect()` provides higher level access with a full HTTP connection. The method can optionally take an instance of `stubbles\peer\HeaderList` from which headers will be applied to the request.
 
 ### Establishing a HTTP connection
 
