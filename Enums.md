@@ -4,11 +4,11 @@ While PHP itself does not offer the possibility of enums like it may be known fr
 
 ## Create your own Enum
 
-To create your own Enum you have to extend `net\stubbles\lang\Enum`:
+To create your own Enum you have to extend `stubbles\lang\Enum`:
 
     <?php
     namespace my\examples;
-    use net\stubbles\lang\Enum;
+    use stubbles\lang\Enum;
     class ReportCellValueType extends Enum
     {
         /**
