@@ -87,7 +87,7 @@ This works also with letters and reverse order:
 
 _Available since release 4.0.0_
 
-Since release 4.0.0, properties with key `password` will be stored as an instance of `stubbles\lang\SecureString`. This will also be the return value when requesting the value of such a property.
+Since release 4.0.0, properties with key `password` will be stored as an instance of [`stubbles\lang\SecureString`](wiki/SecureString). This will also be the return value when requesting the value of such a property.
 
 ## Modifiable properties
 
