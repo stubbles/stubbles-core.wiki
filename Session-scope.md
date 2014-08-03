@@ -2,13 +2,13 @@
 
 Session scope means that an instance is only created once in a session, and not a new one for each request.
 
-Stubbles IoC is prepared to support the session scope. It doesn't offer an own session scope implementation, but it's very easy to implement one. For this, the `net\stubbles\ioc\binding\BindingScope` interface has to be implemented, which only consists of one method:
+Stubbles IoC is prepared to support the session scope. It doesn't offer an own session scope implementation, but it's very easy to implement one. For this, the `stubbles\ioc\binding\BindingScope` interface has to be implemented, which only consists of one method:
 
     /**
      * returns the requested instance from the scope
      *
-     * @param  net\stubbles\lang\reflect\BaseReflectionClass $impl concrete implementation
-     * @param  net\stubbles\ioc\InjectionProvider $provider
+     * @param  \stubbles\lang\reflect\BaseReflectionClass $impl concrete implementation
+     * @param  \stubbles\ioc\InjectionProvider $provider
      * @return Object
      */
     public function getInstance(BaseReflectionClass $impl, InjectionProvider $provider)
@@ -16,19 +16,19 @@ Stubbles IoC is prepared to support the session scope. It doesn't offer an own s
 Within this method the implementation has to decide whether there is already an instance of the class denoted by `$impl` within the session, or if a new instance has to be created. Luckily the creation of the new instance is delegated to `$provider`. An very simplistic approach to implement the session scope might look like that:
 
     namespace example;
-    use net\stubbles\ioc\InjectionProvider;
-    use net\stubbles\ioc\binding\BindingScope;
-    use net\stubbles\lang\BaseObject;
-    use net\stubbles\lang\reflect\BaseReflectionClass;
+    use stubbles\ioc\InjectionProvider;
+    use stubbles\ioc\binding\BindingScope;
+    use stubbles\lang\BaseObject;
+    use stubbles\lang\reflect\BaseReflectionClass;
     
     class ExampleSessionScope extends BaseObject implements BindingScope
     {
         /**
          * returns the requested instance from the scope
          *
-         * @param  BaseReflectionClass $impl concrete implementation
-         * @param  InjectionProvider $provider
-         * @return Object
+         * @param  \stubbles\lang\reflect\BaseReflectionClass $impl concrete implementation
+         * @param  \stubbles\ioc\InjectionProvider $provider
+         * @return object
          */
         public function getInstance(BaseReflectionClass $impl, InjectionProvider $provider)
         {
@@ -50,4 +50,4 @@ Now you can bind classes to the session scope:
            ->to('Mikey')
            ->inSession();
 
-Please note that the call to `inSession()` will throw a `net\stubbles\lang\exception\RuntimeException` in case no session scope was added before. This means you can only bind to the session scope after a session scope implementation was added to the binder.
+Please note that the call to `inSession()` will throw a `stubbles\lang\exception\RuntimeException` in case no session scope was added before. This means you can only bind to the session scope after a session scope implementation was added to the binder.
