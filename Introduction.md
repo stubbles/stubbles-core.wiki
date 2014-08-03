@@ -92,9 +92,9 @@ Furthermore, it allows you to centralize and/or modularize the definition of the
 
 ### A simple example
 
-To define the concrete implementations is done using an instance of `net\stubbles\ioc\Binder`:
+To define the concrete implementations is done using an instance of `stubbles\ioc\Binder`:
 
-    $binder = new net\stubbles\ioc\Binder();
+    $binder = new stubbles\ioc\Binder();
     $binder->bind('Car')->to('BMW');
     $binder->bind('Tire')->to('Goodyear');
     $binder->bind('Person')->to('Schst');
@@ -102,7 +102,7 @@ To define the concrete implementations is done using an instance of `net\stubble
 
 In this short code snippet, you bound the interfaces from the example above to their concrete implementations.
 
-If you now need an instance of the engine, you use the binder to create a `net\stubbles\ioc\Injector`, which can be used to create the desired `Engine`:
+If you now need an instance of the engine, you use the binder to create a `stubbles\ioc\Injector`, which can be used to create the desired `Engine`:
 
     $injector = $binder->getInjector();
     $engine = $injector->getInstance('Engine');
@@ -164,7 +164,7 @@ After you modified the class, just run the example again and you get the followi
       }
     }
 
-Stubbles created a new instance of `BMW`, as you bound it to `Car`, and as the constructor of `BMW` requires a `Tire` and an `Engine` instance, it created these instances as well. To determine the concrete classes to use, Stubbles used the bindings you defined in the `net\stubbles\ioc\Binder` instance.
+Stubbles created a new instance of `BMW`, as you bound it to `Car`, and as the constructor of `BMW` requires a `Tire` and an `Engine` instance, it created these instances as well. To determine the concrete classes to use, Stubbles used the bindings you defined in the `stubbles\ioc\Binder` instance.
 
 What you also can see is, that Stubbles did not inject an object into the `$driver` property, although you specified a binding for `Person`. Stubbles will _never_ inject any dependencies, unless you annotate the constructor or setter method with `@Inject`. All that you need to do to inject a driver is to annotate the `setDriver()` method:
 
