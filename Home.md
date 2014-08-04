@@ -12,7 +12,7 @@ Welcome to the stubbles-core wiki!
 * [Enums](wiki/Enums)
 * [Properties and property files](wiki/Properties)
 * [Runtime modes](wiki/Runtime-Modes)
-* [Rootpath & ResourceLoader](wiki/Rootpath-ResourceLoader)
+* [Rootpath & ResourceLoader](wiki/Rootpath-&-ResourceLoader)
 * [SecureString](wiki/SecureString)
 * [Exception library](wiki/Exceptions)
 
