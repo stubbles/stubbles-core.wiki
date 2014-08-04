@@ -131,7 +131,8 @@ Predicate to test a value against a list of allowed values.
 
 ```php
 $isOneOf = new IsOneOf(['foo', 'bar', 'baz']);
-// evaluates to true if $value is either 'foo', 'bar' or 'baz' or that $value is an array where all values are one of the allowed values
+// evaluates to true if $value is either 'foo', 'bar' or 'baz' or
+// $value is an array where all values are one of the allowed values
 $isOneOf->test($value);
 ```
 
