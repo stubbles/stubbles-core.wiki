@@ -3,7 +3,9 @@
 Wraps a predicate evaluation into a callable.
 
 ```php
-$startsWithFoo = new CallablePredicate(function($value) { return substr($value, 0, 3) === 'foo'; });
+$startsWithFoo = new CallablePredicate(
+        function($value) { return substr($value, 0, 3) === 'foo'; }
+);
 $startsWithFoo->test('foobarbaz'); // evaluates to true
 ```
 
