@@ -129,6 +129,18 @@ Predicate to test that a string is a mail address.
 
 Predicate to test a value against a list of allowed values.
 
+```php
+$isOneOf = new IsOneOf(['foo', 'bar', 'baz']);
+// evaluates to true if $value is either 'foo', 'bar' or 'baz' or that $value is an array where all values are one of the allowed values
+$isOneOf->test($value);
+```
+
 ## Regex
 
 Predicate to ensure a value complies to a given regular expression. The predicate uses `preg_match()` and checks if the value occurs exactly one time. Please make sure that the supplied regular expression contains correct delimiters, they will not be applied automatically. The `test()` method throws a `stubbles\lang\exception\RuntimeException` in case the regular expression is invalid.
+
+```php
+$regex = new Regex('/^([a-z]{3})$/');
+// evaluates to true if $value satisfies the regular expression
+$regex->test($value);
+```
