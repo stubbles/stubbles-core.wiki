@@ -4,24 +4,52 @@ Wraps a predicate evaluation into a callable.
 
 ## Contains
 
-Predicate to test that something is contained.
+Predicate to test that something is contained. This predicate works with any scalar value:
+
+```php
+$contains = new Contains(true);
+$contains->test($value); // evaluates to true if $value contains something `true`
+
+$contains = new Contains('foo');
+$contains->test($value);  // evaluates to true if $value is equal to foo or a string containing the phrase foo
+```
 
 ## Equals
 
 Predicate to test that something is equal. It can compare any scalar value with an expected value. The value to test has to be of the same type and must have the same content as the expected value in order for the predicate to evaluate to `true`.
 
+```php
+$equals = new Equals(303);
+$equals->test($value); // evaluates to true if $value contains the integer 303
+```
+
 ## IsExistingDirectory
 
 Predicate to test that a string denotes an existing directory.
 
-If no base path is given the test will be done against the whole file system, given values can not be relative then.
+```php
+$isExistingDirectory = new IsExistingDirectory('/path/where/relatives/must/reside');
+$isExistingDirectory->test('foo'); // evaluates to true if the path /path/where/relatives/must/reside/foo exists and is a directory
+
+$isExistingDirectory = new IsExistingDirectory();
+$isExistingDirectory->test('/path/to/foo'); // evaluates to true if the path /path/to/foo exists and is a directory
+
+$isExistingDirectory->test('foo'); // evaluates to true if the path getcwd() . '/foo' exists and is a directory
+```
 
 ## IsExistingFile
 
 Predicate to test that a string denotes an existing file.
 
-If no base path is given the test will be done against the whole file system, given values can not be relative then.
+```php
+$isExistingFile = new IsExistingFile('/path/where/relatives/must/reside');
+$isExistingFile->test('foo.txt'); // evaluates to true if the path /path/where/relatives/must/reside/foo.txt exists and is a file
 
+$isExistingFile = new IsExistingFile();
+$isExistingFile->test('/path/to/foo.txt'); // evaluates to true if the path /path/to/foo.txt exists and is a file
+
+$isExistingFile->test('foo.txt'); // evaluates to true if the path getcwd() . '/foo.txt' exists and is a file
+```
 
 ## IsExistingHttpUri
 
