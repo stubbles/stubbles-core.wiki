@@ -2,6 +2,11 @@
 
 Wraps a predicate evaluation into a callable.
 
+```php
+$startsWithFoo = new CallablePredicate(function($value) { return substr($value, 0, 3) === 'foo'; });
+$startsWithFoo->test('foobarbaz'); // evaluates to true
+```
+
 ## Contains
 
 Predicate to test that something is contained. This predicate works with any scalar value:
