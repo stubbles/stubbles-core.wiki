@@ -8,13 +8,36 @@ Predicate to test that something is contained. This predicate works with any sca
 
 ```php
 $contains = new Contains(true);
-// evaluates to true if $value contains something `true`
+// evaluates to true if $value contains `true`
 $contains->test($value);
 
 $contains = new Contains('foo');
 // evaluates to true if $value is equal to foo or a string containing the phrase foo
 $contains->test($value);
 ```
+
+Please note that for boolean values no type conversion is done, the predicate only evaluates to true when the given value is of type boolean and has the same value as the expectation:
+
+```php
+$containsTrue = new Contains(true);
+// evaluates to false
+$containsTrue->test(1);
+// evaluates to false
+$containsTrue->test('true');
+```
+
+However, for integers it evaluates to `true` when the given value contains the integer:
+
+```php
+$contains5 = new Contains(5);
+// evaluates to true
+$contains5->test(5);
+$contains5->test(55);
+$contains5->test(25);
+$contains5->test('foo5');
+$contains5->test('fo5o');
+```
+
 
 ## Equals
 
