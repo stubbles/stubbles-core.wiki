@@ -8,10 +8,12 @@ Predicate to test that something is contained. This predicate works with any sca
 
 ```php
 $contains = new Contains(true);
-$contains->test($value); // evaluates to true if $value contains something `true`
+// evaluates to true if $value contains something `true`
+$contains->test($value);
 
 $contains = new Contains('foo');
-$contains->test($value);  // evaluates to true if $value is equal to foo or a string containing the phrase foo
+// evaluates to true if $value is equal to foo or a string containing the phrase foo
+$contains->test($value);
 ```
 
 ## Equals
@@ -20,7 +22,8 @@ Predicate to test that something is equal. It can compare any scalar value with 
 
 ```php
 $equals = new Equals(303);
-$equals->test($value); // evaluates to true if $value contains the integer 303
+// evaluates to true if $value contains the integer 303
+$equals->test($value);
 ```
 
 ## IsExistingDirectory
@@ -29,16 +32,20 @@ Predicate to test that a string denotes an existing directory.
 
 ```php
 $isExistingDirectory = new IsExistingDirectory('/path/where/relatives/must/reside');
-$isExistingDirectory->test('foo'); // evaluates to true if the path /path/where/relatives/must/reside/foo exists and is a directory
-$isExistingDirectory->test('/path/to/foo'); // evaluates to true if the path /path/where/relatives/must/reside/path/to/foo exists and is a directory
+// evaluates to true if the path /path/where/relatives/must/reside/foo exists and is a directory
+$isExistingDirectory->test('foo');
+// evaluates to true if the path /path/where/relatives/must/reside/path/to/foo exists and is a directory
+$isExistingDirectory->test('/path/to/foo');
 ```
 
 In case no base directory is specified both global and relative pathes can be evaluated:
 
 ```php
 $isExistingDirectory = new IsExistingDirectory();
-$isExistingDirectory->test('/path/to/foo'); // evaluates to true if the path /path/to/foo exists and is a directory
-$isExistingDirectory->test('foo'); // evaluates to true if the path getcwd() . '/foo' exists and is a directory
+// evaluates to true if the path /path/to/foo exists and is a directory
+$isExistingDirectory->test('/path/to/foo');
+// evaluates to true if the path getcwd() . '/foo' exists and is a directory
+$isExistingDirectory->test('foo');
 ```
 
 ## IsExistingFile
@@ -47,16 +54,20 @@ Predicate to test that a string denotes an existing file.
 
 ```php
 $isExistingFile = new IsExistingFile('/path/where/relatives/must/reside');
-$isExistingFile->test('foo.txt'); // evaluates to true if the path /path/where/relatives/must/reside/foo.txt exists and is a file
-$isExistingFile->test('/path/to/foo.txt'); // evaluates to true if the path /path/where/relatives/must/reside/path/to/foo.txt exists and is a file
+// evaluates to true if the path /path/where/relatives/must/reside/foo.txt exists and is a file
+$isExistingFile->test('foo.txt');
+// evaluates to true if the path /path/where/relatives/must/reside/path/to/foo.txt exists and is a file
+$isExistingFile->test('/path/to/foo.txt');
 ```
 
 In case no base directory is specified both global and relative pathes can be evaluated:
 
 ```php
 $isExistingFile = new IsExistingFile();
-$isExistingFile->test('/path/to/foo.txt'); // evaluates to true if the path /path/to/foo.txt exists and is a file
-$isExistingFile->test('foo.txt'); // evaluates to true if the path getcwd() . '/foo.txt' exists and is a file
+// evaluates to true if the path /path/to/foo.txt exists and is a file
+$isExistingFile->test('/path/to/foo.txt');
+// evaluates to true if the path getcwd() . '/foo.txt' exists and is a file
+$isExistingFile->test('foo.txt');
 ```
 
 ## IsExistingHttpUri
