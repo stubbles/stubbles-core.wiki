@@ -45,7 +45,7 @@ Welcome to the stubbles-core wiki!
 _Available since release 4.0.0_
 
  * Introduction
- * [List of available predicates](wiki/AvailablePredicates)
+ * [List of available predicates](wiki/List-of-available-predicates)
 
 ## Networking
  * [Working with URIs](wiki/URI)
