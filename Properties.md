@@ -1,6 +1,6 @@
 # Properties and property files
 
-The `net\stubbles\lang\Properties` class provides a convenient way to read property files and make their values accessible. Properties can both be read from a string you might have in memory or from a file:
+The `stubbles\lang\Properties` class provides a convenient way to read property files and make their values accessible. Properties can both be read from a string you might have in memory or from a file:
 
     $properties = Properties::fromString($propertyString);
     $properties = Properties::fromFile('path/to/properties.ini');
