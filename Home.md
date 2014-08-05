@@ -38,7 +38,7 @@ Welcome to the stubbles-core wiki!
  * [File related streams](wiki/File-Stream)
  * [Memory streams](wiki/Memory-Stream)
  * [[Stream-Factories]] Stream factories
- * [[Filter-Streams]] Filtering streams
+ * [Filtering streams](wiki/Filter-Streams)
 
 ## Predicates
 
