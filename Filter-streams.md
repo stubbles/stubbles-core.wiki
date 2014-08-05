@@ -11,6 +11,22 @@ When reading from or writing data to a stream sometimes it may happen that not a
 
 In this small example it may not be much work, but what if comment lines may also start with `//` or there may even be comments stretching over more than one line as we have in PHP with `/* comment over several lines ... */`. Now the logic might get a bit to complicated at this point. Stream filters to the rescue:
 
+_Applies to releases >= 4.0.0. For releases < 4.0.0 please see below._
+
+```php
+$filterStream = new FilteredInputStream(
+        $inputStream,
+        function($line) { return substr($line, 0, 1) !== '#'; }
+);
+while (!$filterStream->eof()) {
+    $this->processLine($inputStream->readLine());
+}
+```
+
+The second argument for `stubbles\streams\filter\FilteredInputStream` can be any `callable` or a [predicate](Predicates). The same applies to the `stubbles\streams\filter\FilteredOutputStream`, just that the filter is applied to the data that is written.
+
+_Applies to releases < 4.0.0_
+
     $filterStream = new FilteredInputStream($inputStream, new CommentFilter());
     while (!$filterStream->eof()) {
         $this->processLine($inputStream->readLine());
