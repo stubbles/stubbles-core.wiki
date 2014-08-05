@@ -46,7 +46,7 @@ Tries to read the value and convert it to boolean. If the section or key is not 
 
 The following value contents will be converted to _true_:
 
- * 1
+ * 1 (only for releases < 4.1.0, starting with 4.1.0 using 1 as true is not supported any more)
  * yes
  * true
  * on
