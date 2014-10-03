@@ -79,35 +79,35 @@ The parameters can be one of the following types:
 To get information about annotated elements use the Stubbles reflection classes:
 
     $refClass = new stubbles\lang\reflect\ReflectionClass('Foo');
-    if ($refClass->hasAnnotation('MyAnnotation') == true) {
-        var_dump($refClass->getAnnotation('MyAnnotation'));
+    if ($refClass->hasAnnotation('MyAnnotation')) {
+        var_dump($refClass->annotation('MyAnnotation'));
     }
 
     $refProperty = $refClass->getProperty('bar');
-    if ($refProperty->hasAnnotation('AnnotationWithValues') == true) {
-        var_dump($refProperty->getAnnotation('AnnotationWithValues'));
+    if ($refProperty->hasAnnotation('AnnotationWithValues')) {
+        var_dump($refProperty->annotation('AnnotationWithValues'));
     }
 
     $refProperty = $refClass->getProperty('baz');
-    if ($refProperty->hasAnnotation('AnnotationWithValues') == true) {
-        var_dump($refProperty->getAnnotation('AnnotationWithValues'));
+    if ($refProperty->hasAnnotation('AnnotationWithValues')) {
+        var_dump($refProperty->annotation('AnnotationWithValues'));
     }
 
     $refMethod = $refClass->getMethod('aMethod');
-    if ($refMethod->hasAnnotation('CastedAnnotation') == true) {
-        var_dump($refMethod->getAnnotation('CastedAnnotation'));
+    if ($refMethod->hasAnnotation('CastedAnnotation')) {
+        var_dump($refMethod->annotation('CastedAnnotation'));
     }
 
     $refParameters = $refMethod->getParameters();
-    if (refParameters[0]->hasAnnotation('ParamAnnotation') == true) {
-        var_dump($refParameters[0]->getAnnotation('ParamAnnotation'));
+    if (refParameters[0]->hasAnnotation('ParamAnnotation')) {
+        var_dump($refParameters[0]->annotation('ParamAnnotation'));
     }
 
 ## Read values from annotations
 
 As seen above annotations can have values. If we take the `@AnnotationWithValues` from the class above this is how you can access them:
 
-    $annotation = $refClass->getProperty('bar')->getAnnotation('AnnotationWithValues');
+    $annotation = $refClass->getProperty('bar')->annotation('AnnotationWithValues');
     echo $annotation->getBar(); // prints "dummy"
     echo $annotation->bar; // prints "dummy"
     echo $annotation->getValueByName('bar'); // prints "dummy"
@@ -143,20 +143,20 @@ If a cache file doesn't suit your needs you can also provide a different persist
 stubbles\lang\persistAnnotations(function() use($cacheFile)
                        {
                            if (file_exists($cacheFile)) {
-                               return file_get_contents($cacheFile);
+                               return unserialize(file_get_contents($cacheFile));
                            }
 
-                           return null;
+                           return [];
                        },
-                       function($annotationData) use($cacheFile)
+                       function(array $annotationData) use($cacheFile)
                        {
-                           file_put_contents($cacheFile, $annotationData);
+                           file_put_contents($cacheFile, serialize($annotationData));
                         }
 );
 ``` 
-The first function must return the stored annotation data. If no such data is present it must return null. In case the stored annotation data can't be unserialized into an array the `stubbles\lang\persistAnnotations()` method will throw a `stubbles\lang\exception\RuntimeException`.
+The first function must return the stored annotation data. If no such data is present it must return an empty array.
 
-The second function must store passed annotation data. It doesn't need to take care about serialization, as it already receives a serialized representation.
+The second function must store passed annotation data.
 
 **Please note that if you use a persistent annotation cache that you need to be able to clear this cache, as changes in your code on annotations will not lead to an update of the cached data. This might lead to confusion on why a changed annotation will not be respected when the code is executed.**
 
