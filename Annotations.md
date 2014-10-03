@@ -140,18 +140,19 @@ The simplest way to do so is to call `stubbles\lang\persistAnnotationsInFile('/p
 
 If a cache file doesn't suit your needs you can also provide a different persistence. To do so, you need to call `stubbles\lang\persistAnnotations()` and provide two functions, one which is able to read the data and return it, and another one which can receive data and store it. For a file cache implementation, this would look like this:
 ```
-stubbles\lang\persistAnnotations(function() use($cacheFile)
-                       {
-                           if (file_exists($cacheFile)) {
-                               return unserialize(file_get_contents($cacheFile));
-                           }
+stubbles\lang\persistAnnotations(
+        function() use($cacheFile)
+        {
+            if (file_exists($cacheFile)) {
+                return unserialize(file_get_contents($cacheFile));
+            }
 
-                           return [];
-                       },
-                       function(array $annotationData) use($cacheFile)
-                       {
-                           file_put_contents($cacheFile, serialize($annotationData));
-                        }
+            return [];
+        },
+        function(array $annotationData) use($cacheFile)
+        {
+            file_put_contents($cacheFile, serialize($annotationData));
+        }
 );
 ``` 
 The first function must return the stored annotation data. If no such data is present it must return an empty array.
