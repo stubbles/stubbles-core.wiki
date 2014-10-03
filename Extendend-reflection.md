@@ -42,17 +42,39 @@ Additionally, one can use `stubbles\lang\reflectConstructor()` to access the con
 
 ## Getting informations about annotations
 
-The extended reflection API offers you something which the default PHP implementation does not have and probably will never have: [annotations](http://en.wikipedia.org/wiki/Annotations) (see [Java annotations](http://en.wikipedia.org/wiki/Java_annotation) for more details how to use this in a programming language). Two additional methods are provided by classes implementing the `net\stubbles\lang\reflect\annotation\Annotatable` interface:
+The extended reflection API offers you something which the default PHP implementation does not have and probably will never have: [annotations](http://en.wikipedia.org/wiki/Annotations) (see [Java annotations](http://en.wikipedia.org/wiki/Java_annotation) for more details how to use this in a programming language). Additional methods are provided by classes implementing the ` stubbles\lang\reflect\annotation\Annotatable` interface:
 
-    public function hasAnnotation($annotationName);
-    public function getAnnotation($annotationName);
+    hasAnnotation($annotationName);
 
+Returns `true` if the function, method, class or property has an annotation defined with the given name.
 
-The first method returns `true` if the function, method, class or property has an annotation defined with the given name. The second method will return an instance of the annotation (if it does not exist or something goes wrong while creating the instance a `ReflectionException` is thrown).
+    annotation($annotationName); // since 5.0.0
+    getAnnotation($annotationName); // deprecated since 5.0.0
+
+Return an instance of the annotation (if it does not exist or something goes wrong while creating the instance a `ReflectionException` is thrown). As the same annotation can be applied several times, both methods will just return the first one.
+
+_Available since release 5.0.0_
+
+    annotations();
+
+Returns an instance of `stubbles\lang\reflect\annotation\Annotations` which allows access to all annotations of the annotated element:
+
+    contain($type)
+
+Checks if such an annotation is present.
+
+    of($type)
+
+Returns a list of all annotations of given type. If no such annotation is present the returned list is empty.
+
+    all()
+
+Returns all annotations as list.
+
 
 The interface is implemented by `stubbles\lang\reflect\ReflectionFunction`, `stubbles\lang\reflect\ReflectionMethod`, `stubbles\lang\reflect\ReflectionClass`, `stubbles\lang\reflect\ReflectionObject`, `stubbles\lang\reflect\ReflectionParameter` and `stubbles\lang\reflect\ReflectionProperty`
 
-[[Annotations]] Read more about annotations.
+[Read more about annotations](Annotations).
 
 
 ## Getting the return type of a method or a function
