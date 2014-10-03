@@ -25,7 +25,7 @@ While stage and dev mode currently are not different this may change in future i
 
 ## Inclusion via IoC
 
-In your applications you should typehint against `stubbles\lang\Mode` and not refer to any of the concrete mode instances. This will ensure that you refer to the mode selected by your application. To provide the runtime mode via Ioc you may want to use the `stubbles\ioc\module\ModeBindingModule`. You can give it the requested runtime mode as constructor argument - if it is not supplied the binding module will fall back to `DefaultMode::prod()`. For applications it is advised to create a new binding module which extends from the mode binding module and provides logic for the selection of the appropriate runtime mode.
+In your applications you should typehint against `stubbles\lang\Mode` and not refer to any of the concrete mode instances. This will ensure that you refer to the mode selected by your application. To provide the runtime mode via Ioc you may want to use the `stubbles\ioc\module\Runtime`. You can give it the requested runtime mode as constructor argument - if it is not supplied the binding module will fall back to `DefaultMode::prod()`. For applications it is advised to create a new binding module which extends from the mode binding module and provides logic for the selection of the appropriate runtime mode.
 
 ## Create your own mode
 
