@@ -7,30 +7,28 @@ Stubbles IoC is prepared to support the session scope. It doesn't offer an own s
     /**
      * returns the requested instance from the scope
      *
-     * @param  \stubbles\lang\reflect\BaseReflectionClass $impl concrete implementation
+     * @param  \ReflectionClass $impl concrete implementation
      * @param  \stubbles\ioc\InjectionProvider $provider
      * @return Object
      */
-    public function getInstance(BaseReflectionClass $impl, InjectionProvider $provider)
+    public function getInstance(\ReflectionClass $impl, InjectionProvider $provider)
 
 Within this method the implementation has to decide whether there is already an instance of the class denoted by `$impl` within the session, or if a new instance has to be created. Luckily the creation of the new instance is delegated to `$provider`. An very simplistic approach to implement the session scope might look like that:
 
     namespace example;
     use stubbles\ioc\InjectionProvider;
     use stubbles\ioc\binding\BindingScope;
-    use stubbles\lang\BaseObject;
-    use stubbles\lang\reflect\BaseReflectionClass;
     
-    class ExampleSessionScope extends BaseObject implements BindingScope
+    class ExampleSessionScope implements BindingScope
     {
         /**
          * returns the requested instance from the scope
          *
-         * @param  \stubbles\lang\reflect\BaseReflectionClass $impl concrete implementation
+         * @param  \ReflectionClass $impl concrete implementation
          * @param  \stubbles\ioc\InjectionProvider $provider
          * @return object
          */
-        public function getInstance(BaseReflectionClass $impl, InjectionProvider $provider)
+        public function getInstance(\ReflectionClass $impl, InjectionProvider $provider)
         {
             if (!isset($_SESSION[$impl->getName()]) {
                 $_SESSION[$impl->getName()] = $provider->get();
