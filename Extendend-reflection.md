@@ -1,4 +1,4 @@
-_Deprecated since release 5.3.0_
+_Deprecated since release 5.3.0, use PHP's native reflection classes instead_
 
 # Extended Reflection
 
