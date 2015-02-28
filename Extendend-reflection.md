@@ -1,3 +1,5 @@
+_Deprecated since release 5.3.0_
+
 # Extended Reflection
 
 The Extended Reflection API provided by Stubbles is a layer on top of the default [ PHP reflection API](http://php.net/reflection). For nearly every existing reflection class of PHP an appropriate class exists in Stubbles:
