@@ -7,7 +7,7 @@ Welcome to the stubbles-core wiki!
 * [Installation](wiki/Installation)
 
 ## Stubbles Core core features
-* [Extended reflection](wiki/Extendend-Reflection)
+* [Extended reflection](wiki/Extendend-Reflection) (_Deprecated since release 5.3.0, use PHP's native reflection classes instead_)
 * [Annotations](wiki/Annotations)
 * [Enums](wiki/Enums)
 * [Properties and property files](wiki/Properties)
