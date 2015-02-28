@@ -117,7 +117,7 @@ To get a list of all annotations of an annotatable element call the `stubbles\la
     annotationsOf($reflectionParameter); // returns annotations of this parameter
     annotationsOf($reflectionProperty); // returns annotations of this class property
 
-As conviencience function to retrieve annotations of a class' constructor the function `stubbles\lang\reflect\constructorAnnotationsOf()` can be used:
+As convienience function to retrieve annotations of a class' constructor the function `stubbles\lang\reflect\constructorAnnotationsOf()` can be used:
 
     constructorAnnotationsOf('my\ExampleClass`);
     constructorAnnotationsOf($exampleInstance);
