@@ -76,6 +76,8 @@ The parameters can be one of the following types:
 
 ## Get annotations
 
+_Up until release 5.2.x_
+
 To get information about annotated elements use the Stubbles reflection classes:
 
     $refClass = new stubbles\lang\reflect\ReflectionClass('Foo');
@@ -102,6 +104,23 @@ To get information about annotated elements use the Stubbles reflection classes:
     if (refParameters[0]->hasAnnotation('ParamAnnotation')) {
         var_dump($refParameters[0]->annotation('ParamAnnotation'));
     }
+
+_Since release 5.3.0_
+
+To get a list of all annotations of an annotatable element call the `stubbles\lang\reflect\annotationsOf()` function. It returns an instance of `stubbles\lang\reflect\annotation\Annotations` and supports the following invocations:
+
+    annotationsOf('my\ExampleClass`, `someMethod`); // returns annotations of this method
+    annotationsOf($exampleInstance, `someMethod`); // returns annotations of this method
+    annotationsOf('my\ExampleClass`); // returns annotations of this class
+    annotationsOf($exampleInstance); // returns annotations of this class
+    annotationsOf('my\examplefunction`); // returns annotations of this function
+    annotationsOf($reflectionParameter); // returns annotations of this parameter
+    annotationsOf($reflectionProperty); // returns annotations of this class property
+
+As conviencience function to retrieve annotations of a class' constructor the function `stubbles\lang\reflect\constructorAnnotationsOf()` can be used:
+
+    constructorAnnotationsOf('my\ExampleClass`);
+    constructorAnnotationsOf($exampleInstance);
 
 ## Read values from annotations
 
