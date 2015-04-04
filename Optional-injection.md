@@ -6,9 +6,10 @@ Probably you do not want to inject an object every time, because the class will 
         protected $codriver;
     
        /**
-        * @Inject(optional=true)
+        * @Inject
         */
-        public function setCoDriver(CoDriver $codriver) {
+        public function __construct(Engine $engine, Tire $tire, CoDriver $codriver = null) {
+            parent::__construct($engine, $tire);
             $this->codriver = $codriver;
         }
     
