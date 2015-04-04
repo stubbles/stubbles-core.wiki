@@ -5,6 +5,8 @@ Stubbles provides a very simple-to-use but still powerful [inversion of control 
  * [Section on 'type hinting' in the PHP manual](http://www.php.net/language.oop5.typehinting)
  * [[Annotations]] Section on annotations in the Stubbles Core manual
 
+_Note: starting with release 6.0.0 it is not required any more to mark constructors of classes with `@Inject`._
+
 ## The example code
 
 Imagine, you are building a car configurator. To follow the rules of good design, you define interfaces for all components of a car and provide several classes that implement these components.
