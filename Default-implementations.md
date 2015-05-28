@@ -20,3 +20,22 @@ It should be noted though, that once a specific binding for `Person` is added to
     $person = $binder->getInjector()->getInstance('Person');
 
 In this example, `$person` is now an instance of `Mikey` and not of `Schst` - the explicit binding overruled the annotated binding.
+
+# Default implementations per runtime mode
+
+_Available since release 6.0.0_
+
+Sometimes it is required to have a different default implementation per runtime mode, e.g. a mock implementation for DEV and the real service implementation for PROD. This can be accomplished by specifying a mode:
+
+
+    /**
+     * @ImplementedBy(mode="DEV", class=Mikey.class)
+     * @ImplementedBy(Schst.class)
+     */
+    interface Person {
+        public function sayHello();
+    }
+
+Now, depending on the runtime mode, the according implementation will be chosen. If the runtime mode is DEV, an instance of `Mikey` will be created, and `Schst` for all other runtime modes.
+
+Please note that you should always specify one default without a runtime mode, otherwise a `stubbles\ioc\binding\BindingException` will be thrown in case no implementation can be found for the current runtime mode.
